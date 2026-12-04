@@ -58,6 +58,7 @@
   footer a { color:var(--ink); text-decoration:none; margin-right:18px; }
   footer a:hover { text-decoration:underline; }
   footer p { margin:4px 0; }
+  .card h3.art-sub { font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif JP",Georgia,serif; font-size:18.5px; font-weight:600; margin:24px 0 10px; }
   @media (max-width:640px) { .hero h1 { font-size:28px; } h2.art-h { font-size:20px; } }
 </style>
 </head>
@@ -83,18 +84,15 @@
 <div class="card">
   <h2 class="art-h">まず、同じゲームのはずが</h2>
   <p>League of Legendsは、全世界で同じゲームのはずである。</p>
-  <p>同じマップ、同じチャンピオン、同じパッチ。条件を揃えるために、比べるのは全サーバーとも「ダイヤモンド以上のプレイヤーのソロランク」、パッチも16.23に統一した。試合数は合計26,680。</p>
+  <p>同じマップ。同じチャンピオン。同じパッチ。条件を揃えるために、比べるのは全サーバーとも「ダイヤモンド以上のプレイヤーのソロランク」、パッチも16.23に統一した。試合数は合計26,680。</p>
   <p>それでも、サーバーごとに「試合の性格」がはっきり違う。</p>
-  <p>あるサーバーは2分速く終わる。あるサーバーは1試合に60キルも出るのに、降参は5試合に1回しか出ない。あるサーバーは一番戦わないのに、一番長引く。</p>
+  <p>あるサーバーは2分速く終わる。あるサーバーは1試合に60キルも出るのに、降参は5試合に1回しか出ない。あるサーバーは一番戦わないのに、一番長引く。あるサーバーでは、ジャングルの8試合に1回、同じチャンピオンが立っている。</p>
   <p>国民性みたいな大きな話をするつもりはない。これは、あくまでダイヤ以上のソロキュー26,680試合の数字の話だ。だが数字の上では、6つのサーバーは6つの別のゲームみたいな顔をしている。</p>
   <div class="mini">
-    <div class="cap">規模の目安 ― ダイヤ以上の人口（2026-12-03の名簿列挙時点。ダイヤ帯と大規模サーバーのマスターには列挙上限があるため、合計はすべて下限）</div>
-    <div class="mrow"><span class="lab">KR</span><span class="bar"><i style="width:100%;background:#2f6fd0"></i></span><span class="val">15,020以上</span></div>
-    <div class="mrow"><span class="lab">EUW</span><span class="bar"><i style="width:100%;background:#4a55a8"></i></span><span class="val">15,020以上</span></div>
-    <div class="mrow"><span class="lab">NA</span><span class="bar"><i style="width:100%;background:#c7742c"></i></span><span class="val">15,020以上</span></div>
-    <div class="mrow"><span class="lab">EUN</span><span class="bar"><i style="width:98%;background:#8a4fa8"></i></span><span class="val">14,720以上</span></div>
-    <div class="mrow"><span class="lab">JP</span><span class="bar"><i style="width:50%;background:#d6455b"></i></span><span class="val">7,538以上</span></div>
-    <div class="mrow"><span class="lab">TW</span><span class="bar"><i style="width:47%;background:#1f9e89"></i></span><span class="val">7,079以上</span></div>
+    <div class="cap">裏付け ― 6つの顔の入口（最速・最多・最少）</div>
+    <div class="mrow"><span class="lab">KR 平均決着</span><span class="bar"><i style="width:92%;background:#2f6fd0"></i></span><span class="val">25:22（最速）</span></div>
+    <div class="mrow"><span class="lab">EUN キル/試合</span><span class="bar"><i style="width:100%;background:#8a4fa8"></i></span><span class="val">60.7（最多）</span></div>
+    <div class="mrow"><span class="lab">JP キル/分</span><span class="bar"><i style="width:90%;background:#d6455b"></i></span><span class="val">1.98（最少）</span></div>
   </div>
 </div>
 
@@ -104,12 +102,13 @@
     <span class="srv-name" style="color:#2f6fd0">KR</span>
     <span class="srv-tag">韓国 ―― 速攻、即降参、次</span>
   </div>
-  <p>韓国サーバーの平均試合時間は25分22秒。全サーバーで一番速く、他より約2分短い。20分未満で終わる試合が22.5%もある。</p>
+  <p>韓国サーバーの平均試合時間は25分22秒。全サーバーで一番速く、他より約2分短い。20分未満で終わる試合が22.5%もある。5試合に1試合以上は、20分に湧くバロンを見る前に終わっている計算だ。</p>
   <p>面白いのは中身だ。15分時点までのキルは26.4と全サーバー最多。序盤から一番激しくぶつかっている。なのに試合全体のキルは53.5と最少。</p>
-  <p>つまり「序盤に決着の材料をそろえて、広がったら畳む」。そしてダメな試合は畳まれる前に終わる。降参率は44.2%。ほぼ2試合に1回、どちらかが降参して終わっている。</p>
-  <p>ドラゴン3.28回、バロン0.89回とオブジェクト総数も最少だが、これはサボっているのではない。試合が短いから湧く回数自体が少ないだけだ。</p>
+  <p>つまり「序盤に決着の材料をそろえて、広がったら畳む」。広がらなかった試合は、畳まれる前に終わる。降参率は44.2%。ほぼ2試合に1回、どちらかが降参して終わっている。</p>
+  <p>ドラゴン3.28回、バロン0.89回とオブジェクト総数も最少だが、これはサボっているのではない。試合が短いから湧く回数自体が少ないだけだ。バロンの平均が1回に届かないのは、獲りに行く前に決着がつく試合が多い、ということでもある。</p>
   <p>勝てそうなら一気に。無理なら降参して次へ。テンポの良さが、そのまま数字になっている。</p>
-  <div class="mini">
+  <p>後でレーン別の人気を見ると、この速さとピックの顔がつながってくる。midの1位はマップ全体に飛ぶツイステッド・フェイト、ジャングルの1位はリー・シンが別格の集中、サポートでは歩き回るバードが唯一トップ5に入る。KRの人気者は、どのレーンでも「自分から動いて試合を進める」側に寄っている。速いサーバーのピックは、速く動ける顔ぶれをしている。</p>
+<div class="mini">
     <div class="cap">裏付け ― KRの主要数字（バーは6サーバー中の相対位置）</div>
     <div class="mrow"><span class="lab">平均決着</span><span class="bar"><i style="width:92%;background:#2f6fd0"></i></span><span class="val">25:22（最速）</span></div>
     <div class="mrow"><span class="lab">15分までのキル</span><span class="bar"><i style="width:100%;background:#2f6fd0"></i></span><span class="val">26.4（最多）</span></div>
@@ -139,7 +138,7 @@
   <p>1試合のキルは60.7。キル/分も2.20で全サーバー最高。平均試合時間は27分35秒と長めで、その長い試合の間ずっと殴り合いが続く計算になる。</p>
   <p>そして降参率は20.3%と全サーバー最低。5試合に4回は、ネクサスが割れるまで試合が続く。</p>
   <p>KRと並べると対照的だ。KRは「決まったら終わらせる」、EUNは「決まるまで終わらない」。同じ「戦う」でも、出口の作法が真逆である。</p>
-  <div class="mini">
+<div class="mini">
     <div class="cap">裏付け ― EUNの主要数字</div>
     <div class="mrow"><span class="lab">キル／試合</span><span class="bar"><i style="width:100%;background:#8a4fa8"></i></span><span class="val">60.7（最多）</span></div>
     <div class="mrow"><span class="lab">キル／分</span><span class="bar"><i style="width:100%;background:#8a4fa8"></i></span><span class="val">2.20（最高）</span></div>
@@ -166,9 +165,9 @@
     <span class="srv-tag">西欧 ―― 戦って、粘る</span>
   </div>
   <p>西欧（EUW）サーバーはEUNに次ぐ戦闘量で、キル57.8、キル/分2.14。降参率も23.8%と低く、EUNと同じく「最後までやる」側のサーバーだ。</p>
-  <p>タワーの破壊数は11.23本と多く、オブジェクトをめぐる戦闘が試合の主旋律になっている形だ。</p>
+  <p>タワーの破壊数は11.23本と多く、オブジェクトをめぐる戦闘が試合の主旋律になっている形だ。殴るだけではなく、殴った先にタワーを折りに行く。戦闘が「成果」に変わる率が高いサーバーだ。</p>
   <p>EUの2サーバー（EUWとEUN）は、戦闘量と降参の少なさで似た顔をしている。ヨーロッパは「殴り合って、簡単には降参しない」地域、と数字は言っている。</p>
-  <div class="mini">
+<div class="mini">
     <div class="cap">裏付け ― EUWの主要数字</div>
     <div class="mrow"><span class="lab">キル／試合</span><span class="bar"><i style="width:95%;background:#4a55a8"></i></span><span class="val">57.8</span></div>
     <div class="mrow"><span class="lab">キル／分</span><span class="bar"><i style="width:97%;background:#4a55a8"></i></span><span class="val">2.14</span></div>
@@ -206,8 +205,9 @@
   </div>
   <p>北米（NA）サーバーは、どの数字もだいたい真ん中だ。</p>
   <p>キル/分2.03、15分までのキル24.0、降参率27.8%、平均試合時間27分25秒。突出した項目がほぼない。</p>
-  <p>ただし「真ん中」は「特徴がない」とは少し違う。6サーバーの中で、極端な数字を1つも持っていないのはNAだけだ。序盤は大人しく（15分キルはJPに次いで少ない）、試合は標準の長さで、降参も標準。バランス型という個性である。</p>
-  <div class="mini">
+  <p>ただし「真ん中」は「特徴がない」とは少し違う。6サーバーの中で、極端な数字を1つも持っていないのはNAだけだ。序盤は大人しく（15分キルはJPに次いで少ない）、試合は標準の長さで、降参も標準。全部平均点、というのは、並べてみると意外と目立つ。バランス型という個性である。</p>
+  <p>ピックの面でもNAは「標準」だ。midの1位は世界の標準アーリで、その使用率4.69%は6サーバーの1位の中で一番控えめ。トップの1位レネクトン（3.46%）も票は割れている。突出しないことが、ここまで徹底すると1つのスタイルになる。</p>
+<div class="mini">
     <div class="cap">裏付け ― NAの主要数字</div>
     <div class="mrow"><span class="lab">キル／分</span><span class="bar"><i style="width:92%;background:#c7742c"></i></span><span class="val">2.03</span></div>
     <div class="mrow"><span class="lab">15分までのキル</span><span class="bar"><i style="width:91%;background:#c7742c"></i></span><span class="val">24.0</span></div>
@@ -227,9 +227,9 @@
     <span class="srv-tag">台湾 ―― KR寄りの速さ</span>
   </div>
   <p>台湾（TW）サーバーは、平均試合時間26分34秒とKRに次ぐ速さ。20分未満の試合も16.3%とKRに次いで多い。降参率は33.5%と高めで、「ダメなら次」の判断は早い側だ。</p>
-  <p>戦闘量は中程度（キル/分2.06、15分キル25.1）。速さの理由が序盤の激しさではなく、試合全体の引き際の良さにある、という形になっている。</p>
+  <p>戦闘量は中程度（キル/分2.06、15分キル25.1）。速さの理由が序盤の激しさではなく、試合全体の引き際の良さにある、という形になっている。KRが「序盤に殴って決める速さ」なら、TWは「見切って終わらせる速さ」。同じアジアの速さでも、作り方が違う。</p>
   <p>アジアの3サーバー（KR・TW・JP）は、試合の速さではKR＞TW＞JPの順に並ぶ。ただしJPだけは、速さの理由がまるで違う。次がその話だ。</p>
-  <div class="mini">
+<div class="mini">
     <div class="cap">裏付け ― TWの主要数字</div>
     <div class="mrow"><span class="lab">平均決着</span><span class="bar"><i style="width:96%;background:#1f9e89"></i></span><span class="val">26:34</span></div>
     <div class="mrow"><span class="lab">20分未満の割合</span><span class="bar"><i style="width:72%;background:#1f9e89"></i></span><span class="val">16.3%</span></div>
@@ -247,9 +247,10 @@
   <p>日本サーバーは、6つの中で一番「静か」な数字をしている。</p>
   <p>キル/分は1.98と全サーバー最少。15分までのキルも23.5と最少。序盤の殴り合いは一番起きない。</p>
   <p>ところが試合は長引く。35分を超える試合が12.6%と全サーバー最多で、平均試合時間は27分30秒とEUNに次ぐ長さだ。戦わないのに、終わらない。決着の材料がそろいにくいから、試合が伸びる、という形である。</p>
-  <p>ところがどっこい、降参率は35.4%と2番目に高い。「戦わないが、見切りは早い」という、ちょっと矛盾した顔がここに出る。殴り合いは避ける。でも「これは無理だ」と判断した試合は、早めに手放す。</p>
+  <p>ところがどっこい、降参率は35.4%と2番目に高い。「戦わないが、見切りは早い」という、ちょっと矛盾した顔がここに出る。殴り合いは避ける。でも「これは無理だ」と判断した試合は、早めに手放す。長引くのは「まだいける」と思っている試合だけで、ダメな試合は意外とあっさり終わる。</p>
   <p>もう1つ、JPだけ目立つ数字がある。ブルー側の勝率51.07%。他のサーバーは47〜49%台で、サイド差はほぼ互角か、むしろレッド側寄りのところもある中で、JPだけブルー側がはっきり勝ち越している。理由はこのデータだけでは分からない。観測メモとして残しておく。</p>
-  <div class="mini">
+  <p>JPのピックの顔も、この「静かさ」と並べると面白い。midにはレーンに居座るマルザハールとフウェイがトップ15に残り、ADCではアフェリオスが唯一トップ5に入り、サポートではレオナが唯一トップ5に入る。どのレーンにも「JPにだけ残っている顔」が1つずつある。戦わない試合運びと、他所と少しずれた好み。JPの数字は、テンポの面でもピックの面でも、6つの中で一番「地元色」が濃い。</p>
+<div class="mini">
     <div class="cap">裏付け ― JPの主要数字</div>
     <div class="mrow"><span class="lab">キル／分</span><span class="bar"><i style="width:90%;background:#d6455b"></i></span><span class="val">1.98（最少）</span></div>
     <div class="mrow"><span class="lab">35分超の割合</span><span class="bar"><i style="width:100%;background:#d6455b"></i></span><span class="val">12.6%（最多）</span></div>
@@ -259,18 +260,49 @@
 </div>
 
 <div class="card">
+  <h2 class="art-h">人口の話：席の数からして、もう違う</h2>
+  <p>性格の話の前に、土台の話を1つ。</p>
+  <p>最上位層の席数（チャレンジャー／グランドマスター）は、サーバーごとに定員が違う。KR・EUW・NAは300席／700席、EUN・TWは200席／500席、JPは50席／100席と最小クラスだ。</p>
+  <p>ただし、JPの席が空いているわけではない。50席は満席で、その下のグランドマスター100席も埋まっている。JP・KRでは、グランドマスター200LP、チャレンジャー500LPが最低ラインで、実際の椅子取りゲームはそのずっと上で起きている。</p>
+  <p>「過疎かどうか」の実数に近いのはマスター人口だ。JPは3,388人。KR・EUW・NA・EUNは1万人以上（計測の上限に当たっているので、正確な人数はさらに上にある）。TWは2,365人で、JPより少ない。</p>
+  <p>ダイヤモンド以上の総人口の目安で並べると、KR・EUW・NAが15,020人以上、EUNが14,720人以上、JPが7,538人以上、TWが7,079人以上。つまりJPのダイヤ以上人口は、大規模サーバーの半分ほどしかない。</p>
+<div class="mini">
+    <div class="cap">規模の目安 ― ダイヤ以上の人口（2026-12-03の名簿列挙時点。ダイヤ帯と大規模サーバーのマスターには列挙上限があるため、合計はすべて下限）</div>
+    <div class="mrow"><span class="lab">KR</span><span class="bar"><i style="width:100%;background:#2f6fd0"></i></span><span class="val">15,020以上</span></div>
+    <div class="mrow"><span class="lab">EUW</span><span class="bar"><i style="width:100%;background:#4a55a8"></i></span><span class="val">15,020以上</span></div>
+    <div class="mrow"><span class="lab">NA</span><span class="bar"><i style="width:100%;background:#c7742c"></i></span><span class="val">15,020以上</span></div>
+    <div class="mrow"><span class="lab">EUN</span><span class="bar"><i style="width:98%;background:#8a4fa8"></i></span><span class="val">14,720以上</span></div>
+    <div class="mrow"><span class="lab">JP</span><span class="bar"><i style="width:50%;background:#d6455b"></i></span><span class="val">7,538以上</span></div>
+    <div class="mrow"><span class="lab">TW</span><span class="bar"><i style="width:47%;background:#1f9e89"></i></span><span class="val">7,079以上</span></div>
+  </div>
+  <p>それでも26,680試合は集まった。人口が半分でも、試合の「性格」を比べるには十分な数だ。むしろ面白いのはここからで、人口の規模と試合の性格は、あまり連動していない。最小クラスのJPが一番長引いて、一番大きいKRが一番速い。人数の多さは、テンポを決めていない。</p>
+</div>
+
+<div class="card">
   <h2 class="art-h">midの人気にも、サーバーごとの顔がある</h2>
   <p>試合の進み方だけじゃない。midレーンの人気チャンピオンも、サーバーで顔が違う。</p>
-  <p>アーリはEUN（6.07%）、EUW（5.81%）、TW（5.29%）、NA（4.70%）の4サーバーで使用率1位の「世界の標準」だ。ところがKRでは11位（3.20%）まで落ちる。</p>
-  <p>KRとJPで1位なのは、両サーバーともツイステッド・フェイト（KR 5.31%、JP 5.42%）。ウルトでマップ全体に飛ぶ、ローム型のmidがこの2サーバーでは標準の人気者だ。</p>
-  <p>そしてJPには、他にない顔がある。マルザハール（2.54%）とフウェイ（2.59%）が使用率トップ15に入るのは、6サーバーの中でJPだけだ。どちらのチャンピオンも、レーンに居座ってウェーブを押しつけ続けるタイプである。「一番戦わない」JPのmid人気と並べると、絵としてはなかなか筋が通っている。</p>
+  <p>アーリはEUN（6.06%）、EUW（5.82%）、TW（5.32%）、NA（4.69%）の4サーバーで使用率1位の「世界の標準」だ。ところがKRでは11位（3.20%）まで落ちる。世界の標準が、韓国では標準じゃない。</p>
+  <div class="mini">
+    <div class="cap">裏付け ― アーリの使用率（1位の4サーバーと、11位に沈むKR）</div>
+    <div class="mrow"><span class="lab">EUN</span><span class="bar"><i style="width:100%;background:#8a4fa8"></i></span><span class="val">6.06%</span></div>
+    <div class="mrow"><span class="lab">EUW</span><span class="bar"><i style="width:96%;background:#4a55a8"></i></span><span class="val">5.82%</span></div>
+    <div class="mrow"><span class="lab">TW</span><span class="bar"><i style="width:88%;background:#1f9e89"></i></span><span class="val">5.32%</span></div>
+    <div class="mrow"><span class="lab">NA</span><span class="bar"><i style="width:77%;background:#c7742c"></i></span><span class="val">4.69%</span></div>
+    <div class="mrow"><span class="lab">KR</span><span class="bar"><i style="width:53%;background:#2f6fd0"></i></span><span class="val">3.20%</span></div>
+  </div>
+  <p>KRとJPで1位なのは、両サーバーともツイステッド・フェイト（KR 5.34%、JP 5.42%）。ウルトでマップ全体に飛ぶ、ローム型のmidがこの2サーバーでは標準の人気者だ。</p>
+  <p>KRのmidトップ5は、ツイステッド・フェイト、ガリオ（4.99%）、アカリ（4.63%）、オリアナ（4.33%）、ビクター（4.30%）。「マップを動かす」か「レーンで仕事をする」か、実務的な顔ぶれが並ぶ。</p>
+  <p>EUNのmidは打って変わって、ヤスオが2位（4.66%）、カタリナが5位（3.91%）。1試合60キルのサーバーのmidは、やっぱり殴れるチャンピオンが人気だ。試合の性格とピックの性格が、ここではきれいに一致する。</p>
+  <p>EUWの2位はシンドラ（4.92%）、JPの4位にはゼド（4.06%）が入る。同じ「mid」というレーンでも、並ぶ顔はサーバーの数だけある。</p>
+  <p>そしてJPには、他にない顔がある。マルザハール（2.55%）とフウェイ（2.61%）が使用率トップ15に入るのは、6サーバーの中でJPだけだ。どちらのチャンピオンも、レーンに居座ってウェーブを押しつけ続けるタイプである。「一番戦わない」JPのmid人気と並べると、絵としてはなかなか筋が通っている。</p>
 </div>
 
 <div class="card">
   <h2 class="art-h">レーンごとに並べると、もっと違う</h2>
   <p>midだけの話ではなかった。人気チャンピオンの集計を全レーンに広げると、レーンごとに、もっと極端な顔が出てくる（母集団は本文と同じ条件で、参加者インデックスから再集計した27,051試合）。</p>
+  <h3 class="art-sub">ジャングル：リー・シンの国と、そうでない国</h3>
   <p>まずジャングル。KRのリー・シンは12.24%。KRのジャングル8試合に1回は、リー・シンがいる計算になる。他のサーバーはTW 7.89%、JP 5.83%、EUW 4.67%、NA 4.11%、EUN 3.61%で、KRの中での2位（キヤナ4.75%）にも2倍以上の差がついている。全レーン・全チャンピオンを通じて、「一人だけ別格」の数字はこれが一番大きい。</p>
-  <div class="mini">
+<div class="mini">
     <div class="cap">裏付け ― ジャングルのリー・シン使用率（全サーバー）</div>
     <div class="mrow"><span class="lab">KR</span><span class="bar"><i style="width:100%;background:#2f6fd0"></i></span><span class="val">12.24%</span></div>
     <div class="mrow"><span class="lab">TW</span><span class="bar"><i style="width:64%;background:#1f9e89"></i></span><span class="val">7.89%</span></div>
@@ -279,12 +311,24 @@
     <div class="mrow"><span class="lab">NA</span><span class="bar"><i style="width:34%;background:#c7742c"></i></span><span class="val">4.11%</span></div>
     <div class="mrow"><span class="lab">EUN</span><span class="bar"><i style="width:29%;background:#8a4fa8"></i></span><span class="val">3.61%</span></div>
   </div>
-  <p>ニダリーがトップ5に入るのもKRだけだ（4.51%。他のサーバーは最大でもTWの2.98%、EUNは0.66%）。KRのジャングルは、スキルショットを当てる花形の世界らしい。逆にカ＝ジックスは欧米側の顔で、NA 4.46%、EUN 4.27%、EUW 3.97%に対して、KRは1.57%しかない。</p>
-  <p>トップレーンのKRも「手先」寄りだ。1位ジェイス（5.94%）、2位ジャックス（5.78%）、4位オラフ（4.15%）で、オラフがトップ5に入るのはKRだけである。一方、エイトロックスはJPで1位（4.29%）、TWでもマルファイトと同数で首位（4.67%）なのに、KRでは2.09%まで落ちる。同じアジアでも、トップの好みは割れている。ガレンに至ってはKR 0.75%で、EUN（2.96%）の4分の1しかない。</p>
-  <p>EUNのトップ1位はダリウス（4.66%）、NAの1位はレネクトン（3.46%）と、ここもサーバーの数だけ顔がある。EUWのトップは、1位のヨネでも3.33%と6サーバーの中で一番票が割れている。</p>
-  <p>ADCは逆に、顔ぶれ自体は世界共通だ。ジン、エズリアル、カイ＝サの3人が、どのサーバーでもトップ3を占める。違うのは「濃さ」である。KRはジン13.99%、エズリアル13.33%、カイ＝サ11.83%で、3人合わせて約39%。EUNは同じ3人でも合計約23%だ。カイ＝サが1位になるのはTW（13.07%）とEUN（8.33%）。アフェリオスがトップ5に入るのはJPだけ（4.71%）で、スモルダーはEUN 3.28%に対してKR 0.54%と、6倍の開きがある。</p>
-  <p>一番割れたのはサポートだ。ナミはEUNで1位（8.05%）、EUW・NA・TWでも6%台なのに、KRは1.41%。同じチャンピオンの使用率に、6ポイントを超える開きがある。ノーチラスはJP（8.22%）とKR（9.28%）で1位だが、EUNでは4.43%まで下がる。「アジアはノーチラスで捕まえに行き、EUNはナミとルルで守り切る」という絵が、数字の上ではかなりはっきり出る。</p>
-  <div class="mini">
+  <p>しかもKRのジャングルのトップ5は、リー・シン、キヤナ、ニダリー（4.51%）、ジャーヴァンⅣ（4.27%）、ナフィーリ（4.08%）と、全員「当てて、入って、仕掛ける」側のチャンピオンだ。ニダリーがトップ5に入るのもKRだけである（他のサーバーは最大でもTWの2.98%、EUNは0.66%）。KRのジャングルは、スキルショットを当てる花形の世界らしい。</p>
+  <p>逆にカ＝ジックスは欧米側の顔で、NA 4.46%、EUN 4.27%、EUW 3.97%に対して、KRはトップ15にも入ってこない。同じ「暗殺者」でも、サーバーによって花形が違う。</p>
+  <p>地味だが面白いのはジャーヴァンⅣだ。EUW（5.01%）とEUN（5.26%）では1位、JP・KR・NAでもトップ5に入る。派手な数字は持っていないが、5つのサーバーで標準装備になっている。世界のジャングルの「無難な正解」は、実はこの旗持ちのほうかもしれない。</p>
+  <p>TWのジャングルにはジェイスが4位（3.95%）に入る。トップレーンの顔として知られるチャンピオンが、台湾ではジャングルのトップ5にいる。こういう「そのサーバーでだけ起きること」が、レーン別に並べると次々出てくる。</p>
+  <h3 class="art-sub">トップ：KRは手先、アジアでも好みは割れる</h3>
+  <p>トップレーンのKRも「手先」寄りだ。1位ジェイス（5.94%）、2位ジャックス（5.78%）、3位カ・サンテ（5.13%）と、上位3人が全員5%超え。4位オラフ（4.15%）がトップ5に入るのもKRだけである。</p>
+  <p>一方、エイトロックスはJPで1位（4.29%）、TWでもマルファイトと並んで首位（4.67%）なのに、KRでは2.09%まで落ちる。同じアジアでも、トップの好みは割れている。ガレンに至ってはKRではトップ15圏外で、EUN（2.96%）の4分の1ほどしか使われていない。</p>
+  <p>EUNのトップ1位はダリウス（4.66%）、NAの1位はレネクトン（3.46%）と、ここもサーバーの数だけ顔がある。EUWのトップは、1位のヨネでも3.33%と6サーバーの中で一番票が割れている。「これ」という主役がいないのも、EUWのトップの性格だ。</p>
+  <h3 class="art-sub">ADC：顔ぶれは世界共通、違うのは「濃さ」</h3>
+  <p>ADCは逆に、顔ぶれ自体は世界共通だ。ジン、エズリアル、カイ＝サの3人が、どのサーバーでもトップ3を占める。順番はサーバーごとに入れ替わるが、メンバーは変わらない。</p>
+  <p>違うのは「濃さ」である。KRはジン13.99%、エズリアル13.33%、カイ＝サ11.83%で、3人合わせて約39%。10試合中4試合は、この3人の誰かがADCにいる。EUNは同じ3人でも合計約23%だ。同じ世界の標準でも、KRは「濃縮」され、EUNは「分散」している。</p>
+  <p>カイ＝サが1位になるのはTW（13.07%）とEUN（8.33%）。アフェリオスがトップ5に入るのはJPだけ（4.71%）で、スモルダーはEUN 3.28%に対してKRではトップ15圏外と、大きな開きがある。</p>
+  <p>もう1つ。ユナラはKR・EUW・EUN・NA・TWの5サーバーでトップ5に入るのに、JPのトップ5には入らない。JPの4位・5位はザヤ（5.00%）とアフェリオス（4.71%）だ。世界の流れから1人だけ外れた場所に、JPの好みが残っている。</p>
+  <h3 class="art-sub">サポート：一番割れたレーン</h3>
+  <p>一番割れたのはサポートだ。</p>
+  <p>ナミはEUNで1位（8.05%）、NAでも1位（6.21%）、EUW・TWでも6%台なのに、KRは1.41%。同じチャンピオンの使用率に、6ポイントを超える開きがある。JPも3.37%と低めで、ナミの人気は「欧米とTW」の側に寄っている。</p>
+  <p>ノーチラスはJP（8.22%）とKR（9.28%）で1位だが、EUNでは4.43%まで下がり、トップ5にも入らない。「アジアはノーチラスで捕まえに行き、EUNはナミとルルで守り切る」という絵が、数字の上ではかなりはっきり出る。</p>
+<div class="mini">
     <div class="cap">裏付け ― サポートのナミ使用率（全サーバー）</div>
     <div class="mrow"><span class="lab">EUN</span><span class="bar"><i style="width:100%;background:#8a4fa8"></i></span><span class="val">8.05%</span></div>
     <div class="mrow"><span class="lab">TW</span><span class="bar"><i style="width:78%;background:#1f9e89"></i></span><span class="val">6.31%</span></div>
@@ -293,8 +337,26 @@
     <div class="mrow"><span class="lab">JP</span><span class="bar"><i style="width:42%;background:#d6455b"></i></span><span class="val">3.37%</span></div>
     <div class="mrow"><span class="lab">KR</span><span class="bar"><i style="width:18%;background:#2f6fd0"></i></span><span class="val">1.41%</span></div>
   </div>
-  <p>バードがトップ5に入るのはKRだけ（5.39%）。マップを歩き回るローム型のサポートが、テンポ最速のサーバーでだけ標準装備になっている。レオナがトップ5に入るのはJPだけ（5.05%）で、ジャンナはEUN 4.60%に対してKR 0.64%だ。</p>
+  <p>ルルが1位になるサーバーも2つある。TW（8.42%）とEUW（6.95%）だ。特にTWの8.42%は、ルルとしては全サーバーで一番高い。守りのサポートの人気は、EUN専売ではなかった。</p>
+  <p>バードがトップ5に入るのはKRだけ（5.39%）。マップを歩き回るローム型のサポートが、テンポ最速のサーバーでだけ標準装備になっている。レオナがトップ5に入るのはJPだけ（5.05%）で、ジャンナはEUN 4.60%・EUW 3.60%に対してKR 0.64%だ。</p>
+  <p>そして、割れた話ばかりの中で、1人だけ全サーバー共通の顔がいる。スレッシュだ。JP 6.45%、KR 4.98%、EUW 6.25%、EUN 6.19%、NA 5.59%、TW 7.20%。順位こそ動くが、6サーバー全部でトップ5に入っているのはスレッシュだけである。サーバーの性格がどれだけ違っても、この鎖使いだけはどこでも仕事がある。</p>
+  <div class="mini">
+    <div class="cap">裏付け ― スレッシュの使用率（6サーバー全部でトップ5入り）</div>
+    <div class="mrow"><span class="lab">TW</span><span class="bar"><i style="width:100%;background:#1f9e89"></i></span><span class="val">7.20%</span></div>
+    <div class="mrow"><span class="lab">JP</span><span class="bar"><i style="width:90%;background:#d6455b"></i></span><span class="val">6.45%</span></div>
+    <div class="mrow"><span class="lab">EUW</span><span class="bar"><i style="width:87%;background:#4a55a8"></i></span><span class="val">6.25%</span></div>
+    <div class="mrow"><span class="lab">EUN</span><span class="bar"><i style="width:86%;background:#8a4fa8"></i></span><span class="val">6.19%</span></div>
+    <div class="mrow"><span class="lab">NA</span><span class="bar"><i style="width:78%;background:#c7742c"></i></span><span class="val">5.59%</span></div>
+    <div class="mrow"><span class="lab">KR</span><span class="bar"><i style="width:69%;background:#2f6fd0"></i></span><span class="val">4.98%</span></div>
+  </div>
   <p>試合の進み方にサーバーの性格があるように、チャンピオンの選び方にもレーンごとの性格がある。しかも、その性格はレーンが変わると別の顔を見せる。KRはmidではツイステッド・フェイトのサーバーだが、ジャングルではリー・シンのサーバーであり、サポートではナミをほぼ使わないサーバーでもある。</p>
+</div>
+
+<div class="card">
+  <h2 class="art-h">6つの顔を、並べ直す</h2>
+  <p>ここまでの数字を、雑に一言ずつで言い直すとこうなる。</p>
+  <p>KRは「序盤に殴って、決まったら畳み、ダメなら降参して次へ行く」サーバー。EUNは「最後まで殴り合い、降参はほぼしない」サーバー。EUWは「殴って、粘って、タワーまで取りに行く」サーバー。NAは「全部が平均点」なサーバー。TWは「引き際が早く、KR寄りの速さを持つ」サーバー。JPは「一番戦わず、一番長引き、でも見切りは早い」サーバー。</p>
+  <p>どれも同じゲームの、同じランク帯の話だ。マップもルールも1つしかないのに、26,680試合を並べると、行き先が6つに分かれる。</p>
 </div>
 
 <div class="card">
@@ -303,7 +365,7 @@
   <p>気になる並びがある。midでツイステッド・フェイトが1位なのは、KRとJPだけだ。ピックの好みの話で言えば、JPはKRに寄っている。</p>
   <p>JPにKRのメタ情報が入りやすい土壌は、思い当たる。日本のプロチームは韓国から選手を招集しており、コーチにも韓国出身の人が多い。プロの現場で使われる戦術やチャンピオンの評価は、韓国経由で日本に届きやすい。情報の入り口としては、かなり太いパイプがあるはずだ。</p>
   <p>ところが試合の中身は正反対である。KRは全サーバー最速で、15分までのキルも最多。JPはキル/分が最少で、試合は一番長引く。ピックは輸入しているのに、そのピックでやる試合運びは地元のまま、という絵になる。</p>
-  <p>レーン別に見ても、コピーは部分的に留まる。トップはKRがジェイスとジャックスの「手先」寄りなのに対して、JPの1位はエイトロックスだ。サポートのレオナ、ADCのアフェリオスのように、JPだけトップ5に残る顔もある。情報は入ってくるが、入ってきた形のまま全レーンに広がるわけではない。</p>
+  <p>レーン別に見ても、コピーは部分的に留まる。トップはKRがジェイスとジャックスの「手先」寄りなのに対して、JPの1位はエイトロックスだ。サポートのレオナ、ADCのアフェリオスのように、JPだけトップ5に残る顔もある。ユナラが5サーバーでトップ5に入りながらJPにだけいないのも、この「部分コピー」の絵と並べると目につく。情報は入ってくるが、入ってきた形のまま全レーンに広がるわけではない。</p>
   <p>ここからは本当に推測だが、JPではKRのメタが「しっかりした形で消化されないまま」情報として入ってきている側面があるのではないか、と著者は見ている。どのチャンピオンが強いか、という答えの部分は届く。でも、そのチャンピオンで序盤にどう戦い、どう試合を畳むかという運用の部分は、届いた情報だけでは身につかない。結果として「ピックはKR、中身はJP」という、ちぐはぐな並びが数字に出ているのではないか。</p>
   <p>もちろん、これは証明ではない。ピックの一致には他の理由もありうるし、そもそも「消化できていない」こと自体、このデータからは測れない。ただ、KRとJPの数字を並べたとき、この考察が一番しっくりくる説明だ、というところまでが著者の正直なところである。</p>
 </div>
@@ -312,7 +374,6 @@
   <h2 class="art-h">言えること、言えないこと</h2>
   <p>最後に、線引きを正直にしておく。</p>
   <p>この数字は「ダイヤモンド以上のプレイヤーのソロランク」だけの話だ。下のランク帯や、通常ゲーム（ノーマル）の景色は含まれていない。サーバーの全人口の性格、ましてや国民性の話ではない。</p>
-  <p>人口の話を1つだけ付け加える。最上位層の席数（チャレンジャー／グランドマスター）は、JPが50席／100席と最小クラスだ。ただし席は満席で、空いているわけではない。「過疎かどうか」の実数に近いのはマスター人口で、JPは3,388人。大規模サーバーの1万人超と比べれば小さいが、TWの2,365人よりは多い。</p>
   <p>同じゲーム、同じパッチ、同じランク帯。それでも試合の進み方はサーバーごとに違う。その違いは「なんとなくそう感じる」ではなく、26,680試合の数字として並べられる、というのが今回の収穫だ。</p>
   <p>次に見るべきは、この「サーバーの性格」がランク帯でどう変わるか、そしてチャンピオンごとの得意・不得意がサーバーでどうずれるか。データはまだ集めている途中である。</p>
 </div>
@@ -356,9 +417,9 @@
     <div class="tblwrap">
     <table>
       <tr><th>項目</th><th>内容</th></tr>
-      <tr><td>アーリ使用率1位</td><td style="text-align:left">EUN 6.07%／EUW 5.81%／TW 5.29%／NA 4.70%（KRでは11位・3.20%）</td></tr>
-      <tr><td>ツイステッド・フェイト使用率1位</td><td style="text-align:left">KR 5.31%／JP 5.42%</td></tr>
-      <tr><td>トップ15入りがJPだけ</td><td style="text-align:left">マルザハール 2.54%／フウェイ 2.59%</td></tr>
+      <tr><td>アーリ使用率1位</td><td style="text-align:left">EUN 6.06%／EUW 5.82%／TW 5.32%／NA 4.69%（KRでは11位・3.20%）</td></tr>
+      <tr><td>ツイステッド・フェイト使用率1位</td><td style="text-align:left">KR 5.34%／JP 5.42%</td></tr>
+      <tr><td>トップ15入りがJPだけ</td><td style="text-align:left">マルザハール 2.55%／フウェイ 2.61%</td></tr>
     </table>
     </div>
   </div>
