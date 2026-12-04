@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeekOut LoL ― 試合データの個人研究サイト</title>
+<style>
+  body { background:#f4f5f7; color:#1a1a2e; font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; margin:0; line-height:1.8; }
+  .wrap { max-width:860px; margin:0 auto; padding:32px 20px 64px; }
+  header { background:linear-gradient(135deg,#0f2027,#203a43,#2c5364); color:#fff; border-radius:14px; padding:36px 32px; margin-bottom:28px; }
+  header h1 { margin:0 0 8px; font-size:34px; letter-spacing:.02em; }
+  header p { margin:0; opacity:.92; }
+  .card { background:#fff; border-radius:12px; padding:24px 28px; margin-bottom:20px; box-shadow:0 1px 4px rgba(0,0,0,.06); }
+  .card h2 { margin:0 0 12px; font-size:20px; border-left:5px solid #2c5364; padding-left:10px; }
+  ul.links { list-style:none; margin:0; padding:0; }
+  ul.links li { padding:10px 0; border-bottom:1px solid #ececf1; }
+  ul.links li:last-child { border-bottom:none; }
+  ul.links a { color:#1c64b4; font-weight:600; text-decoration:none; }
+  ul.links a:hover { text-decoration:underline; }
+  .desc { color:#555; font-size:14px; margin-top:2px; }
+  .note { font-size:13px; color:#666; }
+  footer { font-size:13px; color:#666; padding:0 4px; }
+  footer a { color:#1c64b4; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>GeekOut LoL</h1>
+  <p>ランク戦の試合データを自前で集めて集計し、データサイトには載っていない切り口で読み解く、個人のファン研究サイトです。</p>
+</header>
+
+<div class="card">
+  <h2>このサイトのデータ</h2>
+  <p>対象は6サーバー（日本・韓国・EU West・EU Nordic &amp; East・北米・台湾）の、ダイヤモンド帯以上のソロキュー（ランク）試合です。公式API経由で試合データを収集し、2026年12月時点で9万試合以上を観測しています。</p>
+  <p class="note">本サイトの数値は、自前で観測したデータによる目安です。公式発表とは関係ありません。</p>
+</div>
+
+<div class="card">
+  <h2>コンテンツ</h2>
+  <ul class="links">
+    <li>
+      <a href="server-trends.html">サーバーごとの傾向</a>
+      <div class="desc">同じゲームなのに、試合の性格が6つある ―― 26,680試合で見たサーバーの「素顔」</div>
+    </li>
+    <li>
+      <a href="otp-dopako.html">OTP研究：エクセレントニーコ</a>
+      <div class="desc">ソロキル最多、デスも最多、その先まで測った ―― ニーコOTP 237試合・完全版</div>
+    </li>
+    <li>
+      <a href="otp-gg.html">OTP研究：gg wtf#neeko</a>
+      <div class="desc">死ぬなら敵陣で、払うなら定価で ―― 241試合、侵略者の帳簿</div>
+    </li>
+    <li>
+      <a href="otp-wicked.html">OTP研究：Wicked</a>
+      <div class="desc">底まで掘った ―― 86試合の全記録</div>
+    </li>
+    <li>
+      <a href="item-efficiency.html">アイテム金銭効率表</a>
+      <div class="desc">全アイテムのステータスを基礎単価で換算した効率一覧（データのみ）</div>
+    </li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>このサイトについて</h2>
+  <p>GeekOut LoL は、個人が運営する非公式のファンサイトです。Riot Games とは関係がなく、同社の承認・後援を受けたものではありません。本サイトに掲載する数値はすべて、運営者が公式APIを通じて自前で観測・集計したデータに基づきます。</p>
+</div>
+
+<footer>
+  <p><a href="terms.html">利用規約</a> ／ <a href="privacy.html">プライバシーポリシー</a></p>
+  <p>GeekOut LoL は非公式ファンサイトであり、Riot Games の見解を反映するものではありません。</p>
+</footer>
+
+</div>
+</body>
+</html>

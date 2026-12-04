@@ -1,0 +1,3 @@
+# riot.txt placeholder
+# The domain-verification string issued by Riot Games will be placed in this
+# file when the Production API application is submitted.
