@@ -102,7 +102,11 @@
   .cap { padding:14px 2px 0; position:static; }
   .cap .t-meta { position:static;  font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:#6b6b6b; margin:0; }
   .cap h3 { position:static;  font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif JP",Georgia,serif;
-            font-size:19px; line-height:1.45; font-weight:600; margin:0; color:#111; }
+            font-size:19px; line-height:1.45; font-weight:600; margin:0; color:#111;
+            background-image:linear-gradient(currentColor, currentColor);
+            background-size:0% 2px; background-repeat:no-repeat; background-position:0 100%;
+            transition:background-size .35s ease; }
+  .cap h3:hover { background-size:100% 2px; }
   .cap .t-foot { position:static;  font-size:13.5px; line-height:1.65; color:#5a5458; border-top:none; padding-top:0; margin:6px 0 2px; }
   .tile.wide { grid-column:1 / -1; }
   @media (max-width:640px) { .grid { grid-template-columns:1fr; } }
