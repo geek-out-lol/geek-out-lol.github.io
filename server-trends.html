@@ -6,7 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>同じゲームなのに、試合の性格が6つある ―― 26,680試合で見たサーバーの「素顔」</title>
 <style>
-  :root { --ink:#111; --sub:#6b6b6b; --rule:#111; --hair:#d9d9d4; }
+  :root { --ink:#111; --sub:#6b6b6b; --rule:#111; --hair:#d9d9d4;
+    --paper:#e6ddde; --card:#ffffff; --line:#e4e7ec; --faint:#8a94a3; --gray-bg:#eef0f3;
+    --him:#2f6fd0; --ccol:#8a4fa8;
+    --c-kr:#2f6fd0; --c-jp:#d6455b; --c-euw:#4a55a8; --c-eun:#8a4fa8; --c-na:#c7742c; --c-tw:#1f9e89;
+    --radius:14px; --shadow:0 1px 2px rgba(16,24,40,.05),0 10px 28px rgba(16,24,40,.06); }
   * { box-sizing:border-box; }
   body { margin:0; background:#e6ddde; color:var(--ink); font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; line-height:1.85; }
   .serif { font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif JP",Georgia,serif; }
@@ -17,38 +21,86 @@
   .brand a { color:var(--ink); text-decoration:none; font-size:30px; font-weight:600; }
   .brand-rule { border-top:1px solid var(--ink); border-bottom:3px double var(--ink); height:4px; margin:14px 0 0; }
 
-  /* article header (was .hero) */
-  .hero { padding:42px 0 12px; }
-  .hero .kicker { font-size:11.5px; letter-spacing:.2em; color:var(--sub); margin:0 0 14px; }
-  .hero h1 { font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif JP",Georgia,serif; font-size:37px; line-height:1.45; margin:0 0 16px; font-weight:600; }
-  .hero p { margin:0; font-size:16px; color:#333; max-width:720px; }
-  .hero .nums { display:flex; flex-wrap:wrap; gap:6px 26px; margin-top:22px; padding:13px 2px; border-top:1px solid var(--ink); border-bottom:1px solid var(--hair); }
-  .hero .num { font-size:13px; color:#333; }
+  /* article header — dark hero band with stat tiles (OTP component vocabulary) */
+  .hero { position:relative; overflow:hidden; margin-top:26px; border-radius:18px; padding:30px 28px 26px; color:#fff;
+    background:linear-gradient(130deg,#0b1220 0%,#16264e 42%,#2a3a75 74%,#4b3485 100%);
+    box-shadow:0 24px 60px rgba(11,18,32,.35),0 4px 14px rgba(11,18,32,.25); }
+  .hero::before { content:""; position:absolute; width:460px; height:460px; border-radius:50%;
+    background:radial-gradient(circle,rgba(124,92,214,.42),transparent 65%); top:-210px; right:-130px; pointer-events:none; }
+  .hero::after { content:""; position:absolute; width:380px; height:380px; border-radius:50%;
+    background:radial-gradient(circle,rgba(59,130,246,.34),transparent 65%); bottom:-220px; left:-110px; pointer-events:none; }
+  .hero > * { position:relative; z-index:1; }
+  .hero .kicker { font-size:11.5px; letter-spacing:.2em; font-weight:700; margin:0 0 14px;
+    background:linear-gradient(90deg,#8fb2ff,#c4a6ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero h1 { font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif JP",Georgia,serif; font-size:32px; line-height:1.45; margin:0 0 16px; font-weight:600; color:#fff; }
+  .hero .hero-lead { margin:0; font-size:16px; color:#e6ebfa; max-width:720px; }
+  .tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:20px; }
+  .tile { background:linear-gradient(165deg,rgba(255,255,255,.14),rgba(255,255,255,.03)); border:1px solid rgba(255,255,255,.14); border-radius:12px; padding:14px 14px 12px;
+    box-shadow:0 10px 24px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.20); }
+  .tiles .tile:nth-child(1) { border-top:3px solid #98a2b3; }
+  .tiles .tile:nth-child(2) { border-top:3px solid var(--c-kr); }
+  .tiles .tile:nth-child(3) { border-top:3px solid var(--c-eun); }
+  .tiles .tile:nth-child(4) { border-top:3px solid var(--c-jp); }
+  .tile .t-label { font-size:12px; color:#a9bde8; font-weight:700; letter-spacing:.04em; }
+  .tile .t-num { font-size:30px; font-weight:800; line-height:1.25; margin:2px 0; }
+  .tile .t-num small { font-size:14px; font-weight:700; }
+  @supports ((-webkit-background-clip:text) or (background-clip:text)) {
+    .tile .t-num { background:linear-gradient(180deg,#ffffff 30%,#c7d7ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  }
+  .tile .t-vs { font-size:12.5px; color:#cfd9f2; line-height:1.55; }
+  .tile .t-tag { display:inline-block; font-size:11px; font-weight:700; border-radius:999px; padding:1px 8px; margin-top:7px; }
+  .tag-strong { background:#14402e; color:#8fe3bb; }
+  .tag-diff { background:#3d3413; color:#f2d38a; }
+  .tag-even { background:#39445c; color:#d7dee9; }
 
-  /* article sections (was .card) */
-  .card { padding:30px 0 10px; border-top:1px solid var(--hair); margin-bottom:4px; }
-  h2.art-h { font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif JP",Georgia,serif; font-size:23px; font-weight:600; margin:4px 0 14px; padding-bottom:9px; border-bottom:2px solid var(--ink); line-height:1.5; }
+  /* article sections — white data cards (OTP .card) with section number chips */
+  .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:22px 22px 12px; margin-top:22px; position:relative; }
+  .card::before { content:""; position:absolute; top:0; left:20px; right:20px; height:3px; border-radius:0 0 4px 4px;
+    background:linear-gradient(90deg,transparent,rgba(47,111,208,.30),rgba(138,79,168,.30),transparent); pointer-events:none; }
+  .card.srv-kr::before { background:var(--c-kr); }
+  .card.srv-jp::before { background:var(--c-jp); }
+  .card.srv-euw::before { background:var(--c-euw); }
+  .card.srv-eun::before { background:var(--c-eun); }
+  .card.srv-na::before { background:var(--c-na); }
+  .card.srv-tw::before { background:var(--c-tw); }
+  .sec-head { display:flex; align-items:center; gap:12px; position:relative; padding-bottom:9px; margin-bottom:14px; }
+  .sec-head::after { content:""; position:absolute; left:0; bottom:0; width:132px; height:3px; border-radius:2px;
+    background:linear-gradient(90deg,var(--him),var(--ccol)); }
+  .sec-no { flex:none; font-size:12px; font-weight:800; letter-spacing:.10em; color:#fff;
+    background:linear-gradient(135deg,var(--him),var(--ccol)); padding:3px 11px; border-radius:9px;
+    box-shadow:0 4px 10px rgba(47,111,208,.30); }
+  h2.art-h { font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif JP",Georgia,serif; font-size:23px; font-weight:600; margin:0; line-height:1.5; }
   .card p { margin:0 0 14px; font-size:15.5px; color:#222; }
   .card p:last-child { margin-bottom:0; }
-  .srv-head { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+  .srv-head { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
   .srv-head svg { flex:none; border:1px solid var(--hair); }
   .srv-name { font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif JP",Georgia,serif; font-size:21px; font-weight:700; }
   .srv-tag { font-size:13.5px; color:var(--sub); }
-  .mini { border-top:1px solid var(--hair); padding:14px 0 2px; margin:18px 0 4px; }
-  .mini .cap { font-size:12px; color:var(--sub); letter-spacing:.05em; margin-bottom:9px; }
-  .mrow { display:flex; align-items:center; gap:10px; font-size:13px; margin:5px 0; }
-  .mrow .lab { width:118px; flex:none; color:#3c3c3c; }
-  .mrow .bar { flex:1; background:#eae8df; height:12px; overflow:hidden; }
-  .mrow .bar i { display:block; height:100%; }
+
+  /* bar callouts — OTP mini-ins panel styling */
+  .mini { background:#f4f6fa; border:1px solid var(--line); border-radius:10px; padding:13px 16px 11px; margin:18px 0 6px; }
+  .mini .cap { font-size:11px; font-weight:700; color:var(--faint); letter-spacing:.04em; margin-bottom:9px; }
+  .mrow { display:flex; align-items:center; gap:10px; font-size:13px; margin:7px 0; }
+  .mrow .lab { width:128px; flex:none; font-size:12px; color:#3c3c3c; line-height:1.35; }
+  .mrow .bar { flex:1; background:#e7eaef; height:8px; border-radius:4px; overflow:hidden; }
+  .mrow .bar i { display:block; height:100%; border-radius:4px; box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -3px 4px rgba(0,0,0,.10); }
   .mrow .val { width:86px; flex:none; font-weight:700; text-align:right; }
   .note { font-size:13px; color:var(--sub); }
   table { border-collapse:collapse; width:100%; font-size:13.5px; margin:10px 0 4px; }
   th, td { border:1px solid var(--hair); padding:6px 8px; text-align:right; white-space:nowrap; }
-  th { background:#f5f4ee; text-align:center; font-weight:600; }
+  th { background:linear-gradient(180deg,#f2f5fb,#e7edf7); text-align:center; font-weight:600; }
+  tr:nth-child(even) td { background-color:#f8fafd; }
   td:first-child, th:first-child { text-align:left; font-weight:700; }
   .tblwrap { overflow-x:auto; }
   .part2 { margin-top:46px; }
-  .part2 > h2 { font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif JP",Georgia,serif; font-size:27px; font-weight:600; margin:0 0 6px; padding-top:22px; border-top:3px double var(--ink); line-height:1.5; }
+  .part2 > h2 { font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif JP",Georgia,serif; font-size:27px; font-weight:600; margin:0 0 6px; line-height:1.5; }
+  .part2 > h2::before { content:""; display:block; height:2px; border-radius:2px; margin-bottom:26px;
+    background:linear-gradient(90deg,transparent,#aeb8c6,transparent); }
+  .legend { display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center;
+    background:linear-gradient(180deg,#ffffff,#f4f7fc); border:1px solid var(--line); border-radius:10px;
+    padding:10px 16px; margin:16px 0 4px; font-size:13px; box-shadow:var(--shadow); }
+  .legend .chip { display:inline-block; width:12px; height:12px; border-radius:3px; padding:0; margin-right:6px; vertical-align:-1px; }
   .chip { display:inline-block; border-radius:3px; padding:1px 10px; font-size:12px; font-weight:700; color:#fff; }
   .prov { border-top:2px solid var(--ink); margin-top:44px; padding-top:18px; }
   .prov h2 { font-size:12.5px; letter-spacing:.18em; font-weight:600; margin:0 0 12px; }
@@ -59,7 +111,9 @@
   footer a:hover { text-decoration:underline; }
   footer p { margin:4px 0; }
   .card h3.art-sub { font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif JP",Georgia,serif; font-size:18.5px; font-weight:600; margin:24px 0 10px; }
-  @media (max-width:640px) { .hero h1 { font-size:28px; } h2.art-h { font-size:20px; } }
+  .card h3.art-sub::before { content:""; display:inline-block; width:4px; height:15px; border-radius:2px; margin-right:8px;
+    vertical-align:-2px; background:linear-gradient(180deg,var(--him),var(--ccol)); }
+  @media (max-width:640px) { .hero h1 { font-size:26px; } h2.art-h { font-size:20px; } .tiles { grid-template-columns:1fr 1fr; } .hero { padding:24px 20px 20px; } .card { padding:18px 16px 8px; } }
 </style>
 </head>
 <body>
@@ -71,18 +125,37 @@
 <div class="hero">
   <p class="kicker">サーバー傾向の集計 ｜ ダイヤ以上ソロキュー ｜ パッチ16.23</p>
   <h1>同じゲームなのに、試合の性格が6つある ―― 26,680試合で見たサーバーの「素顔」</h1>
-  <p>同じマップ、同じチャンピオン、同じパッチ。条件を揃えても、サーバーごとに試合の進み方は別物だった。</p>
-  <div class="nums">
-    <span class="num">総試合数 26,680</span>
-    <span class="num">対象サーバー 6（JP／KR／EUW／EUN／NA／TW）</span>
-    <span class="num">最速の決着 KR 25:22</span>
-    <span class="num">最多キル EUN 60.7／試合</span>
-    <span class="num">最少キル/分 JP 1.98</span>
+  <p class="hero-lead">同じマップ、同じチャンピオン、同じパッチ。条件を揃えても、サーバーごとに試合の進み方は別物だった。</p>
+  <div class="tiles">
+    <div class="tile">
+      <div class="t-label">総試合数</div>
+      <div class="t-num">26,680</div>
+      <div class="t-vs">対象サーバー 6（JP／KR／EUW／EUN／NA／TW）</div>
+      <span class="t-tag tag-even">パッチ16.23</span>
+    </div>
+    <div class="tile">
+      <div class="t-label">最速の決着</div>
+      <div class="t-num">KR 25:22</div>
+      <div class="t-vs">20分未満 22.5%</div>
+      <span class="t-tag tag-strong">最速</span>
+    </div>
+    <div class="tile">
+      <div class="t-label">最多キル</div>
+      <div class="t-num">EUN 60.7<small>／試合</small></div>
+      <div class="t-vs">キル/分 2.20</div>
+      <span class="t-tag tag-strong">最多</span>
+    </div>
+    <div class="tile">
+      <div class="t-label">最少キル/分</div>
+      <div class="t-num">JP 1.98</div>
+      <div class="t-vs">15分までのキル 23.5</div>
+      <span class="t-tag tag-diff">最少</span>
+    </div>
   </div>
 </div>
 
 <div class="card">
-  <h2 class="art-h">まず、同じゲームのはずが</h2>
+  <div class="sec-head"><span class="sec-no">01</span><h2 class="art-h">まず、同じゲームのはずが</h2></div>
   <p>League of Legendsは、全世界で同じゲームのはずである。</p>
   <p>同じマップ。同じチャンピオン。同じパッチ。条件を揃えるために、比べるのは全サーバーとも「ダイヤモンド以上のプレイヤーのソロランク」、パッチも16.23に統一した。試合数は合計26,680。</p>
   <p>それでも、サーバーごとに「試合の性格」がはっきり違う。</p>
@@ -96,7 +169,7 @@
   </div>
 </div>
 
-<div class="card">
+<div class="card srv-kr">
   <div class="srv-head">
     <svg width="40" height="27" viewBox="-72 -48 144 96" aria-label="韓国"><path fill="#fff" d="M-72-48v96H72v-96z"/><g stroke="#000" stroke-width="4"><path transform="rotate(33.69006752598)" d="M-50-12v24m6 0v-24m6 0v24m76 0V1m0-2v-11m6 0v11m0 2v11m6 0V1m0-2v-11"/><path transform="rotate(-33.69006752598)" d="M-50-12v24m6 0V1m0-2v-11m6 0v24m76 0V1m0-2v-11m6 0v24m6 0V1m0-2v-11"/></g><g transform="rotate(33.69006752598)"><path fill="#cd2e3a" d="M12 0a18 18 0 11-36 0 24 24 0 1148 0"/><path fill="#0047a0" d="M-24 0a24 24 0 1048 0A12 12 0 100 0a12 12 0 11-24 0"/></g></svg>
     <span class="srv-name" style="color:#2f6fd0">KR</span>
@@ -116,7 +189,7 @@
   </div>
 </div>
 
-<div class="card">
+<div class="card srv-eun">
   <div class="srv-head">
     <svg width="40" height="27" viewBox="0 0 900 600" aria-label="EU"><rect width="900" height="600" fill="#039"/>
 <g fill="#fc0" transform="translate(450,300)">
@@ -146,7 +219,7 @@
   </div>
 </div>
 
-<div class="card">
+<div class="card srv-euw">
   <div class="srv-head">
     <svg width="40" height="27" viewBox="0 0 900 600" aria-label="EU"><rect width="900" height="600" fill="#039"/>
 <g fill="#fc0" transform="translate(450,300)">
@@ -175,7 +248,7 @@
   </div>
 </div>
 
-<div class="card">
+<div class="card srv-na">
   <div class="srv-head">
     <svg width="40" height="27" viewBox="0 0 7410 3900" aria-label="米国"><path d="M0,0h7410v3900H0" fill="#b31942"/>
 <path d="M0,450H7410m0,600H0m0,600H7410m0,600H0m0,600H7410m0,600H0" stroke="#FFF" stroke-width="300"/>
@@ -215,7 +288,7 @@
   </div>
 </div>
 
-<div class="card">
+<div class="card srv-tw">
   <div class="srv-head">
     <svg width="40" height="27" viewBox="0 0 120 80" aria-label="台湾"><path fill="#fe0000" d="M0 0h120v80H0z"/>
 <path fill="#000094" d="M0 0h60v40H0z"/>
@@ -237,7 +310,7 @@
   </div>
 </div>
 
-<div class="card">
+<div class="card srv-jp">
   <div class="srv-head">
     <svg width="40" height="27" viewBox="0 0 900 600" aria-label="日本"><rect fill="#fff" height="600" width="900"/>
 <circle fill="#bc002d" cx="450" cy="300" r="180"/></svg>
@@ -260,7 +333,7 @@
 </div>
 
 <div class="card">
-  <h2 class="art-h">人口の話：席の数からして、もう違う</h2>
+  <div class="sec-head"><span class="sec-no">02</span><h2 class="art-h">人口の話：席の数からして、もう違う</h2></div>
   <p>性格の話の前に、土台の話を1つ。</p>
   <p>最上位層の席数（チャレンジャー／グランドマスター）は、サーバーごとに定員が違う。KR・EUW・NAは300席／700席、EUN・TWは200席／500席、JPは50席／100席と最小クラスだ。</p>
   <p>ただし、JPの席が空いているわけではない。50席は満席で、その下のグランドマスター100席も埋まっている。JP・KRでは、グランドマスター200LP、チャレンジャー500LPが最低ラインで、実際の椅子取りゲームはそのずっと上で起きている。</p>
@@ -279,7 +352,7 @@
 </div>
 
 <div class="card">
-  <h2 class="art-h">人気チャンピオンにも、サーバーごとの顔がある</h2>
+  <div class="sec-head"><span class="sec-no">03</span><h2 class="art-h">人気チャンピオンにも、サーバーごとの顔がある</h2></div>
   <p>試合の進み方だけじゃない。チャンピオンの選び方にも、サーバーの顔がある。人気チャンピオンの集計を全レーンに広げると、レーンごとに極端な顔が出てくる（母集団は本文と同じ条件で、参加者インデックスから再集計した27,051試合）。</p>
   <h3 class="art-sub">トップ：KRは手先、アジアでも好みは割れる</h3>
   <p>トップレーンのKRは「手先」寄りだ。1位ジェイス（5.94%）、2位ジャックス（5.78%）、3位カ・サンテ（5.13%）と、上位3人が全員5%超え。4位オラフ（4.15%）がトップ5に入るのもKRだけである。</p>
@@ -348,14 +421,14 @@
   <p>試合の進み方にサーバーの性格があるように、チャンピオンの選び方にもレーンごとの性格がある。しかも、その性格はレーンが変わると別の顔を見せる。KRはmidではツイステッド・フェイトのサーバーだが、ジャングルではリー・シンのサーバーであり、サポートではナミをほぼ使わないサーバーでもある。</p>
 </div>
 <div class="card">
-  <h2 class="art-h">6つの顔を、並べ直す</h2>
+  <div class="sec-head"><span class="sec-no">04</span><h2 class="art-h">6つの顔を、並べ直す</h2></div>
   <p>ここまでの数字を、雑に一言ずつで言い直すとこうなる。</p>
   <p>KRは「序盤に殴って、決まったら畳み、ダメなら降参して次へ行く」サーバー。EUNは「最後まで殴り合い、降参はほぼしない」サーバー。EUWは「殴って、粘って、タワーまで取りに行く」サーバー。NAは「全部が平均点」なサーバー。TWは「引き際が早く、KR寄りの速さを持つ」サーバー。JPは「一番戦わず、一番長引き、でも見切りは早い」サーバー。</p>
   <p>どれも同じゲームの、同じランク帯の話だ。マップもルールも1つしかないのに、26,680試合を並べると、行き先が6つに分かれる。</p>
 </div>
 
 <div class="card">
-  <h2 class="art-h">考察：JPのピックはKRに似て、試合は似ない</h2>
+  <div class="sec-head"><span class="sec-no">05</span><h2 class="art-h">考察：JPのピックはKRに似て、試合は似ない</h2></div>
   <p>ここからは数字の結論ではなく、著者の考察である。データから直接言えることではないので、前の節までとは分けて読んでほしい。</p>
   <p>気になる並びがある。midでツイステッド・フェイトが1位なのは、KRとJPだけだ。ピックの好みの話で言えば、JPはKRに寄っている。</p>
   <p>JPにKRのメタ情報が入りやすい土壌は、思い当たる。日本のプロチームは韓国から選手を招集しており、コーチにも韓国出身の人が多い。プロの現場で使われる戦術やチャンピオンの評価は、韓国経由で日本に届きやすい。情報の入り口としては、かなり太いパイプがあるはずだ。</p>
@@ -363,10 +436,19 @@
   <p>レーン別に見ても、コピーは部分的に留まる。トップはKRがジェイスとジャックスの「手先」寄りなのに対して、JPの1位はエイトロックスだ。サポートのレオナ、ADCのアフェリオスのように、JPだけトップ5に残る顔もある。ユナラが5サーバーでトップ5に入りながらJPにだけいないのも、この「部分コピー」の絵と並べると目につく。情報は入ってくるが、入ってきた形のまま全レーンに広がるわけではない。</p>
   <p>ここからは本当に推測だが、JPではKRのメタが「しっかりした形で消化されないまま」情報として入ってきている側面があるのではないか、と著者は見ている。どのチャンピオンが強いか、という答えの部分は届く。でも、そのチャンピオンで序盤にどう戦い、どう試合を畳むかという運用の部分は、届いた情報だけでは身につかない。結果として「ピックはKR、中身はJP」という、ちぐはぐな並びが数字に出ているのではないか。</p>
   <p>もちろん、これは証明ではない。ピックの一致には他の理由もありうるし、そもそも「消化できていない」こと自体、このデータからは測れない。ただ、KRとJPの数字を並べたとき、この考察が一番しっくりくる説明だ、というところまでが著者の正直なところである。</p>
+<div class="mini">
+    <div class="cap">裏付け ― KRとJPの主要数字</div>
+    <div class="mrow"><span class="lab">KR 平均決着</span><span class="bar"><i style="width:92%;background:#2f6fd0"></i></span><span class="val">25:22</span></div>
+    <div class="mrow"><span class="lab">JP 平均決着</span><span class="bar"><i style="width:100%;background:#d6455b"></i></span><span class="val">27:30</span></div>
+    <div class="mrow"><span class="lab">KR キル/分</span><span class="bar"><i style="width:100%;background:#2f6fd0"></i></span><span class="val">2.11</span></div>
+    <div class="mrow"><span class="lab">JP キル/分</span><span class="bar"><i style="width:94%;background:#d6455b"></i></span><span class="val">1.98</span></div>
+    <div class="mrow"><span class="lab">KR 15分までのキル</span><span class="bar"><i style="width:100%;background:#2f6fd0"></i></span><span class="val">26.4</span></div>
+    <div class="mrow"><span class="lab">JP 15分までのキル</span><span class="bar"><i style="width:89%;background:#d6455b"></i></span><span class="val">23.5</span></div>
+  </div>
 </div>
 
 <div class="card">
-  <h2 class="art-h">言えること、言えないこと</h2>
+  <div class="sec-head"><span class="sec-no">06</span><h2 class="art-h">言えること、言えないこと</h2></div>
   <p>最後に、線引きを正直にしておく。</p>
   <p>この数字は「ダイヤモンド以上のプレイヤーのソロランク」だけの話だ。下のランク帯や、通常ゲーム（ノーマル）の景色は含まれていない。サーバーの全人口の性格、ましてや国民性の話ではない。</p>
   <p>同じゲーム、同じパッチ、同じランク帯。それでも試合の進み方はサーバーごとに違う。その違いは「なんとなくそう感じる」ではなく、26,680試合の数字として並べられる、というのが今回の収穫だ。</p>
@@ -375,9 +457,17 @@
 
 <div class="part2">
   <h2>データ編 ― 全データ</h2>
+  <div class="legend">
+    <span><span class="chip" style="background:#2f6fd0"></span>KR</span>
+    <span><span class="chip" style="background:#d6455b"></span>JP</span>
+    <span><span class="chip" style="background:#4a55a8"></span>EUW</span>
+    <span><span class="chip" style="background:#8a4fa8"></span>EUN</span>
+    <span><span class="chip" style="background:#c7742c"></span>NA</span>
+    <span><span class="chip" style="background:#1f9e89"></span>TW</span>
+  </div>
 
   <div class="card">
-    <h2 class="art-h">テンポ・戦闘量（全指標）</h2>
+    <div class="sec-head"><span class="sec-no">07</span><h2 class="art-h">テンポ・戦闘量（全指標）</h2></div>
     <div class="tblwrap">
     <table>
       <tr><th>サーバ</th><th>試合数</th><th>平均決着</th><th>中央値</th><th>20分未満</th><th>35分超</th><th>キル/試合</th><th>キル/分</th><th>10分キル</th><th>15分キル</th><th>ドラゴン</th><th>バロン</th><th>タワー</th><th>降参率</th><th>ブルー勝率</th></tr>
@@ -392,7 +482,7 @@
   </div>
 
   <div class="card">
-    <h2 class="art-h">人口（最上位層の席数とダイヤ以上の規模・目安）</h2>
+    <div class="sec-head"><span class="sec-no">08</span><h2 class="art-h">人口（最上位層の席数とダイヤ以上の規模・目安）</h2></div>
     <div class="tblwrap">
     <table>
       <tr><th>サーバ</th><th>チャレンジャー</th><th>GM</th><th>マスター</th><th>ダイヤ（名簿）</th><th>ダイヤ以上（目安）</th></tr>
@@ -410,7 +500,7 @@
   </div>
 
   <div class="card">
-    <h2 class="art-h">レーン別人気トップ5（全レーン×全サーバー）</h2>
+    <div class="sec-head"><span class="sec-no">09</span><h2 class="art-h">レーン別人気トップ5（全レーン×全サーバー）</h2></div>
     <p style="font-weight:700;font-size:15px;margin:14px 0 2px">トップ</p>
     <div class="tblwrap">
     <table>
@@ -478,7 +568,7 @@
   </div>
 
   <div class="card">
-    <h2 class="art-h">同じチャンピオンでも、サーバーで違う（使用率の開きが大きい例）</h2>
+    <div class="sec-head"><span class="sec-no">10</span><h2 class="art-h">同じチャンピオンでも、サーバーで違う（使用率の開きが大きい例）</h2></div>
     <div class="tblwrap">
     <table>
       <tr><th>チャンピオン</th><th>レーン</th><th>最も高い</th><th>最も低い</th><th>開き</th></tr>
