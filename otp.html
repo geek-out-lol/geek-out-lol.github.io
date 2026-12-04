@@ -57,17 +57,17 @@
 
   /* photo tiles */
   .grid { display:grid; grid-template-columns:1fr 1fr; gap:26px; margin-top:26px; }
-  .tile { display:block; text-decoration:none; background:#fff; padding:8px;
-          border:1px solid #e3e3dc; box-shadow:0 2px 10px rgba(0,0,0,.08);
+  .tile { display:block; text-decoration:none; background:transparent; padding:0;
           transition:transform .15s ease; }
   .tile:hover { transform:translateY(-3px); }
-  .tile img.photo { width:100%; aspect-ratio:3/2; object-fit:cover; display:block; }
+  .tile img.photo { width:100%; aspect-ratio:3/2; object-fit:cover; display:block;
+          background:#fff; padding:8px; border:1px solid #e3e3dc; box-shadow:0 2px 10px rgba(0,0,0,.08); }
   .tile img.photo.banner { aspect-ratio:8/3; }
-  .cap { padding:14px 8px 10px; }
+  .cap { padding:14px 2px 0; }
   .cap .t-meta { position:static;  font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:#6b6b6b; margin:0; }
   .cap h3 { position:static;  font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif JP",Georgia,serif;
-            font-size:25px; line-height:1.4; font-weight:600; margin:8px 0 0; color:#111; }
-  .cap .t-foot { position:static;  font-size:13px; color:#555; border-top:1px solid #e7e7e0; padding-top:9px; margin:12px 0 2px; }
+            font-size:21px; line-height:1.5; font-weight:600; margin:0; color:#111; }
+  .cap .t-foot { position:static;  font-size:13.5px; line-height:1.65; color:#5a5458; border-top:1px solid rgba(0,0,0,.16); padding-top:11px; margin:12px 0 2px; }
   .tile.wide { grid-column:1 / -1; }
   @media (max-width:640px) { .grid { grid-template-columns:1fr; } }
 </style>
