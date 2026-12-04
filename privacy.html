@@ -1,22 +1,51 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+<link rel="icon" type="image/jpeg" href="favicon.jpg">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>プライバシーポリシー ― GeekOut LoL</title>
 <style>
-  body { background:#f4f5f7; color:#1a1a2e; font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; margin:0; line-height:1.8; }
-  .wrap { max-width:860px; margin:0 auto; padding:32px 20px 64px; }
-  .card { background:#fff; border-radius:12px; padding:28px 32px; box-shadow:0 1px 4px rgba(0,0,0,.06); }
-  h1 { font-size:26px; margin:0 0 20px; }
-  h2 { font-size:18px; margin:28px 0 8px; }
-  p, li { font-size:15px; }
-  a { color:#1c64b4; }
-  .back { margin-top:32px; font-size:14px; }
+  :root { --ink:#111; --sub:#6b6b6b; --hair:#d9d9d4; }
+  * { box-sizing:border-box; }
+  body { background:#fdfdfa; color:var(--ink); margin:0; line-height:1.8;
+         font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; }
+  .serif { font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif JP",Georgia,serif; }
+  .wrap { max-width:880px; margin:0 auto; padding:0 24px 72px; }
+  h1 { font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif JP",Georgia,serif; font-size:38px; font-weight:600; line-height:1.3; margin:38px 0 10px; }
+  .caps { text-transform:uppercase; letter-spacing:.22em; font-size:11px; }
+  .topline { border-top:6px solid var(--ink); }
+  .brand { padding:26px 0 0; }
+  .brand a { color:var(--ink); text-decoration:none; font-size:30px; font-weight:600; }
+  .brand-rule { border-top:1px solid var(--ink); border-bottom:3px double var(--ink); height:4px; margin:14px 0 0; }
+  h1.page { font-size:40px; margin:38px 0 6px; font-weight:600; line-height:1.3; }
+  .lede { color:#444; margin:0 0 8px; }
+  h2 { font-size:19px; margin:30px 0 8px; font-weight:600; }
+  p, li { font-size:15px; color:#262626; }
+  a { color:#111; }
+  .card { border-top:1px solid var(--hair); margin-top:22px; padding-top:6px; }
+  label { display:block; font-weight:600; margin:16px 0 6px; font-size:15px; }
+  label .req { color:#c0392b; font-size:12px; margin-left:6px; }
+  label .opt { color:#888; font-size:12px; margin-left:6px; font-weight:400; }
+  input[type=text], input[type=email], select, textarea { width:100%; padding:10px 12px; border:1px solid #bbb; border-radius:0; font-size:15px; font-family:inherit; background:#fff; }
+  textarea { min-height:160px; }
+  button { margin-top:22px; background:#111; color:#fff; border:none; padding:12px 36px; font-size:15px; letter-spacing:.08em; cursor:pointer; }
+  button:hover { background:#333; }
+  .note { font-size:13px; color:var(--sub); }
+  footer { margin-top:56px; border-top:2px solid var(--ink); padding-top:16px; font-size:13px; color:var(--sub); }
+  footer a { color:var(--ink); text-decoration:none; margin-right:18px; }
+  footer a:hover { text-decoration:underline; }
+  footer p { margin:4px 0; font-size:13px; color:var(--sub); }
+  .back { margin-top:28px; font-size:14px; }
 </style>
 </head>
 <body>
 <div class="wrap">
+<div class="topline"></div>
+<div class="brand serif"><a href="index.html">GeekOut LoL</a></div>
+<div class="brand-rule"></div>
+
+
 <div class="card">
 
 <h1>プライバシーポリシー</h1>
@@ -24,7 +53,7 @@
 <p>個人が運営するファンサイト「GeekOut LoL」（以下「本サイト」）における、利用者の情報の取り扱いについて定めます。</p>
 
 <h2>1. 本サイトが収集する情報</h2>
-<p>本サイトは静的なウェブページのみで構成されており、利用者の氏名・メールアドレス等の個人情報を収集する機能（フォーム、会員登録、コメント機能等）は設けていません。</p>
+<p>本サイトのページ自体は静的ですが、お問い合わせフォームを設置しています。フォームに入力されたお名前・メールアドレス・本文は、フォーム送信サービス（FormSubmit）を通じて運営者のメールアドレスに転送され、返信の目的にのみ使用します。会員登録やコメント機能はありません。</p>
 
 <h2>2. アクセスに関する情報</h2>
 <p>本サイトは GitHub Pages 上で公開されています。ホスティング事業者（GitHub, Inc.）により、IPアドレス等のアクセスログが記録される場合があります。これらの取り扱いについては、同社のプライバシーポリシーが適用されます。運営者自身は、本サイトのアクセス解析ツール等を導入していません。</p>
@@ -47,6 +76,11 @@
 <p class="back"><a href="index.html">← トップページへ戻る</a></p>
 
 </div>
+
+<footer>
+  <p><a href="contact.html">お問い合わせ</a><a href="terms.html">利用規約</a><a href="privacy.html">プライバシーポリシー</a></p>
+  <p>GeekOut LoL は非公式ファンサイトであり、Riot Games の見解を反映するものではありません。</p>
+</footer>
 </div>
 </body>
 </html>
