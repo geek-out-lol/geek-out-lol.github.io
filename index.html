@@ -88,6 +88,22 @@
     header.mast h1 { font-size:52px; }
     .entry h3 { font-size:24px; }
   }
+
+  /* photo tiles */
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:26px; margin-top:26px; }
+  .tile { display:block; text-decoration:none; background:#fff; padding:8px;
+          border:1px solid #e3e3dc; box-shadow:0 2px 10px rgba(0,0,0,.08);
+          transition:transform .15s ease; }
+  .tile:hover { transform:translateY(-3px); }
+  .tile img.photo { width:100%; aspect-ratio:3/2; object-fit:cover; display:block; }
+  .tile img.photo.banner { aspect-ratio:8/3; }
+  .cap { padding:18px 10px 14px; position:static; }
+  .cap .t-meta { position:static;  font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:#6b6b6b; margin:0; }
+  .cap h3 { position:static;  font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif JP",Georgia,serif;
+            font-size:25px; line-height:1.55; font-weight:600; margin:8px 0 0; color:#111; }
+  .cap .t-foot { position:static;  font-size:13.5px; line-height:1.65; color:#555; border-top:1px solid #e7e7e0; padding-top:11px; margin:14px 0 2px; }
+  .tile.wide { grid-column:1 / -1; }
+  @media (max-width:640px) { .grid { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -111,21 +127,30 @@
 <h2 class="section">特集 <span>Features</span></h2>
 
 <div class="grid">
-  <a class="tile" href="server-trends.html"><div class="cover t-ink">
-    <p class="t-meta">Server Trends — 26,680 Matches</p>
-    <h3>サーバー比較</h3>
-    <p class="t-foot">同じゲームなのに、試合の性格が6つある ― 6サーバーの「素顔」</p>
-  </div></a>
-  <a class="tile" href="otp.html"><div class="cover t-blue">
-    <p class="t-meta">OTP Studies — Neeko Mid</p>
-    <h3>ニーコ特集</h3>
-    <p class="t-foot">世界のニーコOTP 3人を数字で並べる ― JP・NA・EUW</p>
-  </div></a>
-  <a class="tile wide" href="item-efficiency.html"><div class="cover t-paper">
-    <p class="t-meta">Data — Item Gold Efficiency</p>
-    <h3>アイテム金銭効率表</h3>
-    <p class="t-foot">全アイテムのステータスを基礎単価で換算した効率一覧（データのみ）</p>
-  </div></a>
+  <a class="tile" href="server-trends.html">
+    <img class="photo" src="img-servers-map.jpg" alt="">
+    <div class="cap">
+      <p class="t-meta">Server Trends — 26,680 Matches</p>
+      <h3>国ごとのゲーム傾向に迫る</h3>
+      <p class="t-foot">26,680試合で見た、6サーバーの「素顔」</p>
+    </div>
+  </a>
+  <a class="tile" href="otp.html">
+    <img class="photo" src="img-neeko-main.jpg" alt="">
+    <div class="cap">
+      <p class="t-meta">OTP Studies — Neeko Mid</p>
+      <h3>同じ頂点、3つの型</h3>
+      <p class="t-foot">ニーコ特集 ― 世界のOTP 3人を数字で並べる（JP・NA・EUW）</p>
+    </div>
+  </a>
+  <a class="tile wide" href="item-efficiency.html">
+    <img class="photo banner" src="img-items.jpg" alt="">
+    <div class="cap">
+      <p class="t-meta">Data — Item Gold Efficiency</p>
+      <h3>アイテム金銭効率表</h3>
+      <p class="t-foot">全アイテムのステータスを基礎単価で換算した効率一覧（データのみ）</p>
+    </div>
+  </a>
 </div>
 
 <h2 class="section">このサイトについて <span>About</span></h2>
