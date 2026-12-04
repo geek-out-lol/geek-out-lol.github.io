@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<link rel="icon" type="image/jpeg" href="favicon.jpg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お問い合わせ ― GeekOut LoL</title>
+<style>
+  body { background:#f4f5f7; color:#1a1a2e; font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; margin:0; line-height:1.8; }
+  .wrap { max-width:860px; margin:0 auto; padding:32px 20px 64px; }
+  header { background:linear-gradient(135deg,#0f2027,#203a43,#2c5364); color:#fff; border-radius:14px; padding:36px 32px; margin-bottom:28px; }
+  header h1 { margin:0 0 8px; font-size:30px; letter-spacing:.02em; }
+  header p { margin:0; opacity:.92; }
+  .card { background:#fff; border-radius:12px; padding:24px 28px; margin-bottom:20px; box-shadow:0 1px 4px rgba(0,0,0,.06); }
+  label { display:block; font-weight:600; margin:16px 0 6px; }
+  label .req { color:#c0392b; font-size:12px; margin-left:6px; }
+  label .opt { color:#888; font-size:12px; margin-left:6px; font-weight:400; }
+  input[type=text], input[type=email], select, textarea { width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid #ccd; border-radius:8px; font-size:15px; font-family:inherit; }
+  textarea { min-height:160px; }
+  button { margin-top:22px; background:#2c5364; color:#fff; border:none; padding:12px 34px; font-size:16px; border-radius:8px; cursor:pointer; }
+  button:hover { background:#203a43; }
+  .note { font-size:13px; color:#666; }
+  a { color:#1c64b4; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>お問い合わせ</h1>
+  <p>GeekOut LoL へのご連絡はこちらからどうぞ。</p>
+</header>
+<div class="card">
+  <p>記事やデータの誤りのご指摘、掲載・権利に関するご連絡、その他お気づきの点をお送りください。返信が必要な場合は、返信用メールアドレスをご記入ください。</p>
+  <form action="https://formsubmit.co/7g0g0g@gmail.com" method="POST">
+    <input type="hidden" name="_subject" value="【GeekOut LoL】お問い合わせ">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" value="https://geek-out-lol.github.io/thanks.html">
+    <label>お名前（ハンドルネーム可）<span class="opt">任意</span></label>
+    <input type="text" name="name">
+    <label>返信用メールアドレス<span class="opt">任意</span></label>
+    <input type="email" name="email">
+    <label>お問い合わせの種類<span class="req">必須</span></label>
+    <select name="type" required>
+      <option value="記事・データの誤りの指摘">記事・データの誤りの指摘</option>
+      <option value="データ・分析について">データ・分析について</option>
+      <option value="掲載・権利について">掲載・権利について</option>
+      <option value="その他">その他</option>
+    </select>
+    <label>本文<span class="req">必須</span></label>
+    <textarea name="message" required></textarea>
+    <button type="submit">送信する</button>
+  </form>
+  <p class="note">送信内容は運営者のメールアドレスに転送されます。いただいた個人情報は返信以外の目的には使いません。</p>
+</div>
+<p><a href="index.html">← トップへ戻る</a></p>
+</div>
+</body>
+</html>
