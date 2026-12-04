@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<link rel="icon" type="image/jpeg" href="favicon.jpg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ニーコ特集 ― GeekOut LoL</title>
+<style>
+  :root { --ink:#111; --sub:#6b6b6b; --hair:#d9d9d4; }
+  * { box-sizing:border-box; }
+  body { background:#fdfdfa; color:var(--ink); margin:0; line-height:1.8;
+         font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; }
+  .serif { font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif JP",Georgia,serif; }
+  .wrap { max-width:880px; margin:0 auto; padding:0 24px 72px; }
+  .caps { text-transform:uppercase; letter-spacing:.22em; font-size:11px; }
+  .topline { border-top:6px solid var(--ink); }
+  .brand { padding:26px 0 0; }
+  .brand a { color:var(--ink); text-decoration:none; font-size:30px; font-weight:600; }
+  .brand-rule { border-top:1px solid var(--ink); border-bottom:3px double var(--ink); height:4px; margin:14px 0 0; }
+  h1.page { font-size:44px; margin:40px 0 8px; font-weight:600; line-height:1.3; }
+  .lede { color:#444; margin:0; max-width:700px; font-size:15.5px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:30px; }
+  .tile { display:block; text-decoration:none; aspect-ratio:4/3.4; padding:22px 24px; position:relative; transition:transform .15s ease; }
+  .tile:hover { transform:translateY(-3px); }
+  .tile .t-meta { font-size:11px; letter-spacing:.2em; text-transform:uppercase; opacity:.85; margin:0; }
+  .tile h3 { font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif JP",Georgia,serif;
+             font-size:26px; line-height:1.45; font-weight:600; margin:14px 0 0; }
+  .tile .t-foot { position:absolute; left:24px; right:24px; bottom:18px; font-size:12.5px; opacity:.9;
+                  border-top:1px solid rgba(255,255,255,.45); padding-top:10px; margin:0; }
+  .t-blue { background:#2563eb; color:#fff; }
+  .t-orange { background:#e07b24; color:#fff; }
+  .t-green { background:#0b7a4b; color:#fff; }
+  .tile.last { grid-column:1 / -1; aspect-ratio:auto; min-height:170px; }
+  .note { font-size:13px; color:var(--sub); margin-top:22px; }
+  .back { margin-top:26px; font-size:14px; }
+  a { color:#111; }
+  footer { margin-top:56px; border-top:2px solid var(--ink); padding-top:16px; font-size:13px; color:var(--sub); }
+  footer a { color:var(--ink); text-decoration:none; margin-right:18px; }
+  footer a:hover { text-decoration:underline; }
+  footer p { margin:4px 0; }
+  @media (max-width:640px) { .grid { grid-template-columns:1fr; } .tile { aspect-ratio:auto; min-height:170px; } h1.page { font-size:34px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topline"></div>
+<div class="brand serif"><a href="index.html">GeekOut LoL</a></div>
+<div class="brand-rule"></div>
+
+<h1 class="page serif">ニーコ特集</h1>
+<p class="lede">同じチャンピオンを、世界の頂点で使い続ける3人。サーバーも、ランクも、型も違う。彼らの試合を自前データで集計し、1人ずつ数字で分解しました。</p>
+
+<div class="grid">
+  <a class="tile t-blue" href="otp-dopako.html">
+    <p class="t-meta">No.1 — JP / Grandmaster</p>
+    <h3>ソロキル最多、デスも最多、その先まで測った</h3>
+    <p class="t-foot">エクセレントニーコ ― 237試合・完全版</p>
+  </a>
+  <a class="tile t-orange" href="otp-gg.html">
+    <p class="t-meta">No.2 — NA / Challenger</p>
+    <h3>死ぬなら敵陣で、払うなら定価で</h3>
+    <p class="t-foot">gg wtf#neeko ― 241試合、侵略者の帳簿</p>
+  </a>
+  <a class="tile t-green last" href="otp-wicked.html">
+    <p class="t-meta">No.3 — EUW / Challenger</p>
+    <h3>底まで掘った</h3>
+    <p class="t-foot">Wicked ― 86試合の全記録</p>
+  </a>
+</div>
+
+<p class="note">登場する選手は実在しますが、本人の依頼による分析ではありません。公開には各人の承諾を前提とします。</p>
+<p class="back"><a href="index.html">← トップへ戻る</a></p>
+
+<footer>
+  <p><a href="contact.html">お問い合わせ</a><a href="terms.html">利用規約</a><a href="privacy.html">プライバシーポリシー</a></p>
+  <p>GeekOut LoL は非公式ファンサイトであり、Riot Games の見解を反映するものではありません。</p>
+</footer>
+</div>
+</body>
+</html>

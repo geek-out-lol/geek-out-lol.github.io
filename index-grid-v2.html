@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<link rel="icon" type="image/jpeg" href="favicon.jpg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeekOut LoL ― 試合データの個人研究サイト</title>
+<style>
+  :root { --ink:#111; --sub:#6b6b6b; --rule:#111; --hair:#d9d9d4; }
+  * { box-sizing:border-box; }
+  body { background:#fdfdfa; color:var(--ink); margin:0; line-height:1.7;
+         font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; }
+  .serif { font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif JP",Georgia,serif; }
+  .wrap { max-width:880px; margin:0 auto; padding:0 24px 72px; }
+  .caps { text-transform:uppercase; letter-spacing:.22em; font-size:11px; }
+
+  /* masthead */
+  .topline { border-top:6px solid var(--ink); margin-top:0; }
+  header.mast { padding:44px 0 26px; text-align:left; }
+  header.mast .kicker { color:var(--sub); margin:0 0 10px; }
+  header.mast h1 { font-size:84px; line-height:1.02; margin:0; font-weight:600; letter-spacing:.01em; }
+  header.mast .tagline { margin:16px 0 0; font-size:16px; color:#333; max-width:640px; }
+  .mast-rule { border-top:1px solid var(--ink); border-bottom:3px double var(--ink); height:4px; margin:6px 0 0; }
+
+  /* stat strip */
+  .strip { display:flex; flex-wrap:wrap; gap:8px 28px; padding:14px 2px; border-bottom:1px solid var(--hair);
+           color:var(--sub); }
+  .strip b { color:var(--ink); font-weight:600; }
+
+  /* sections */
+  h2.section { margin:52px 0 0; padding-bottom:10px; border-bottom:2px solid var(--ink);
+               font-size:12px; letter-spacing:.26em; text-transform:uppercase; font-weight:600; }
+  h2.section span { color:var(--sub); letter-spacing:.1em; margin-left:10px; }
+
+  .entry { padding:26px 0 24px; border-bottom:1px solid var(--hair); }
+  .entry:last-child { border-bottom:none; }
+  .entry .meta { color:var(--sub); margin:0 0 6px; }
+  .entry h3 { margin:0; font-size:31px; line-height:1.35; font-weight:600; }
+  .entry h3 a { color:var(--ink); text-decoration:none; }
+  .entry h3 a:hover { text-decoration:underline; text-underline-offset:5px; }
+  .entry .desc { margin:8px 0 0; color:#444; font-size:15px; max-width:680px; }
+
+  .about { padding:26px 0 4px; font-size:15.5px; color:#333; max-width:720px; }
+  .about p { margin:0 0 12px; }
+  .note { font-size:13px; color:var(--sub); }
+
+  footer { margin-top:56px; border-top:2px solid var(--ink); padding-top:16px; font-size:13px; color:var(--sub); }
+  footer .links { margin:0 0 8px; }
+  footer a { color:var(--ink); text-decoration:none; margin-right:18px; }
+  footer a:hover { text-decoration:underline; }
+  footer p { margin:4px 0; }
+
+
+  /* album grid */
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:26px; }
+  .tile { display:block; text-decoration:none; aspect-ratio:4/3.4; padding:22px 24px; position:relative;
+          transition:transform .15s ease; }
+  .tile:hover { transform:translateY(-3px); }
+  .tile .t-meta { font-size:11px; letter-spacing:.2em; text-transform:uppercase; opacity:.85; margin:0; }
+  .tile h3 { font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif JP",Georgia,serif;
+             font-size:27px; line-height:1.45; font-weight:600; margin:14px 0 0; }
+  .tile .t-foot { position:absolute; left:24px; right:24px; bottom:18px; font-size:12.5px; opacity:.9;
+                  border-top:1px solid rgba(255,255,255,.45); padding-top:10px; margin:0; }
+  .tile.light .t-foot { border-top-color:rgba(0,0,0,.25); }
+  .t-ink    { background:#111; color:#fdfdfa; }
+  .t-blue   { background:#2563eb; color:#fff; }
+  .t-orange { background:#e07b24; color:#fff; }
+  .t-green  { background:#0b7a4b; color:#fff; }
+  .t-paper  { background:#f3ead8; color:#3a2f14; }
+  .tile.wide { grid-column:1 / -1; aspect-ratio:auto; min-height:150px; }
+  @media (max-width:640px) { .grid { grid-template-columns:1fr; } .tile { aspect-ratio:auto; min-height:170px; } }
+  @media (max-width:640px) {
+    header.mast h1 { font-size:52px; }
+    .entry h3 { font-size:24px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="topline"></div>
+<header class="mast">
+  <p class="kicker caps">A Personal Data Lab for League of Legends</p>
+  <h1 class="serif">GeekOut LoL</h1>
+  <p class="tagline">ランク戦の試合データを自前で集めて集計し、データサイトには載っていない切り口で読み解く、個人のファン研究サイトです。</p>
+</header>
+<div class="mast-rule"></div>
+
+<div class="strip caps">
+  <span><b>6</b> Servers</span>
+  <span><b>Diamond+</b> Solo Queue</span>
+  <span><b>90,000+</b> Matches Observed</span>
+  <span>Est. Dec 2026</span>
+</div>
+
+<h2 class="section">特集 <span>Features</span></h2>
+
+<div class="grid">
+  <a class="tile t-ink" href="server-trends.html">
+    <p class="t-meta">Server Trends — 26,680 Matches</p>
+    <h3>サーバー比較</h3>
+    <p class="t-foot">同じゲームなのに、試合の性格が6つある ― 6サーバーの「素顔」</p>
+  </a>
+  <a class="tile t-blue" href="otp.html">
+    <p class="t-meta">OTP Studies — Neeko Mid</p>
+    <h3>ニーコ特集</h3>
+    <p class="t-foot">世界のニーコOTP 3人を数字で並べる ― JP・NA・EUW</p>
+  </a>
+  <a class="tile t-paper wide light" href="item-efficiency.html">
+    <p class="t-meta">Data — Item Gold Efficiency</p>
+    <h3>アイテム金銭効率表</h3>
+    <p class="t-foot">全アイテムのステータスを基礎単価で換算した効率一覧（データのみ）</p>
+  </a>
+</div>
+
+<h2 class="section">このサイトについて <span>About</span></h2>
+
+<div class="about">
+  <p>対象は6サーバー（日本・韓国・EU West・EU Nordic &amp; East・北米・台湾）の、ダイヤモンド帯以上のソロキュー（ランク）試合です。公式API経由で試合データを収集し、2026年12月時点で9万試合以上を観測しています。</p>
+  <p>GeekOut LoL は、個人が運営する非公式のファンサイトです。Riot Games とは関係がなく、同社の承認・後援を受けたものではありません。掲載する数値はすべて、運営者が公式APIを通じて自前で観測・集計したデータに基づきます。</p>
+  <p class="note">本サイトの数値は、自前で観測したデータによる目安です。公式発表とは関係ありません。</p>
+</div>
+
+<footer>
+  <p class="links"><a href="contact.html">お問い合わせ</a><a href="terms.html">利用規約</a><a href="privacy.html">プライバシーポリシー</a></p>
+  <p>GeekOut LoL は非公式ファンサイトであり、Riot Games の見解を反映するものではありません。</p>
+</footer>
+
+</div>
+</body>
+</html>
