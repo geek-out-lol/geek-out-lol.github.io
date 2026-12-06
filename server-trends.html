@@ -77,10 +77,9 @@
   .srv-tag { font-size:13.5px; color:var(--sub); }
 
   /* bar callouts — OTP mini-ins panel styling */
-  .mini { background:#f4f6fa; border:1px solid var(--line); border-radius:10px; padding:13px 16px 11px; margin:18px 0 6px; }
+  .mini{border:1px solid var(--line);border-radius:10px}
 .card{border-left:5px solid var(--neu)}
-.mini{border-left:5px solid var(--neu);box-shadow:var(--shadow)}
-.legend{border-left:5px solid var(--neu)}
+.mini{background:#f4f6fa;padding:13px 16px 11px;margin:18px 0 6px;border-left:5px solid var(--neu);box-shadow:var(--shadow)}
 .card.srv-kr .mini{border-left-color:var(--c-kr)}
 .card.srv-jp .mini{border-left-color:var(--c-jp)}
 .card.srv-euw .mini{border-left-color:var(--c-euw)}
@@ -104,9 +103,20 @@
   .part2 > h2 { font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif JP",Georgia,serif; font-size:27px; font-weight:600; margin:0 0 6px; line-height:1.5; }
   .part2 > h2::before { content:""; display:block; height:2px; border-radius:2px; margin-bottom:26px;
     background:linear-gradient(90deg,transparent,#aeb8c6,transparent); }
-  .legend { display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center;
-    background:linear-gradient(180deg,#ffffff,#f4f7fc); border:1px solid var(--line); border-radius:10px;
-    padding:10px 16px; margin:16px 0 4px; font-size:13px; box-shadow:var(--shadow); }
+  .legend{
+    border-left:5px solid var(--neu);
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px 18px;
+    align-items:center;
+    background:linear-gradient(180deg,#ffffff,#f4f7fc);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:10px 16px;
+    margin:16px 0 4px;
+    font-size:13px;
+    box-shadow:var(--shadow)
+}
   .legend .chip { display:inline-block; width:12px; height:12px; border-radius:3px; padding:0; margin-right:6px; vertical-align:-1px; }
   .chip { display:inline-block; border-radius:3px; padding:1px 10px; font-size:12px; font-weight:700; color:#fff; }
   .prov { border-top:2px solid var(--ink); margin-top:44px; padding-top:18px; }
