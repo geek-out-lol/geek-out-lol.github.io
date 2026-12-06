@@ -105,8 +105,8 @@
   .tile.wide { grid-column:1 / -1; }
   @media (max-width:640px) { .grid { grid-template-columns:1fr; } }
   table { border-collapse:collapse; width:100%; font-size:13.5px; margin:10px 0 4px; }
-  th, td { border:1px solid var(--hair); padding:6px 8px; text-align:right; }
-  th { background:#f5f4ee; text-align:center; font-weight:600; }
+  th, td { border:1px solid var(--hair); padding:7px 8px; text-align:right; }
+  th { background:#f5f4ee; text-align:center; font-weight:600; font-size:12px; }
   td:first-child, th:first-child { text-align:left; font-weight:700; }
   h3.sub { font-family:var(--serif); font-size:19px; margin:26px 0 6px; }
   .src { font-size:13.5px; color:var(--ink2); margin:8px 0 4px; }
@@ -180,14 +180,14 @@
   .card p { margin:0 0 14px; font-size:15.5px; color:#222; }
   .card p:last-child { margin-bottom:0; }
   .card h3.art-sub { font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif JP",Georgia,serif;
-    font-size:18.5px; font-weight:600; margin:24px 0 10px; }
+    font-size:15.5px; font-weight:600; margin:24px 0 10px; }
   .card h3.art-sub::before { content:""; display:inline-block; width:4px; height:15px; border-radius:2px; margin-right:8px;
     vertical-align:-2px; background:linear-gradient(180deg,var(--him),var(--ccol)); }
 
   /* tables inside cards */
   .tblwrap { overflow-x:auto; }
   .card table { border-collapse:collapse; width:100%; font-size:13.5px; margin:10px 0 4px; }
-  .card th, .card td { border:1px solid var(--hair); padding:6px 8px; text-align:right; white-space:nowrap; }
+  .card th, .card td { border:1px solid var(--hair); padding:7px 8px; text-align:right; white-space:nowrap; }
   .card th { background:linear-gradient(180deg,#f2f5fb,#e7edf7); text-align:center; font-weight:600; }
   .card tr:nth-child(even) td { background-color:#f8fafd; }
   .card td:first-child, .card th:first-child { text-align:left; font-weight:700; }
@@ -207,7 +207,7 @@
   .card .about p:last-child { margin-bottom:0; }
 
   @media (max-width:640px) { .hero h1 { font-size:26px; } h2.art-h { font-size:20px; }
-    .tiles { grid-template-columns:1fr 1fr; } .hero { padding:24px 20px 20px; } .card { padding:18px 16px 8px; } }
+    .tiles { grid-template-columns:1fr 1fr; } .hero { padding:24px 20px 20px; } .card { padding:18px 16px 6px; } }
 </style>
 </head><body>
 <div class="wrap">
