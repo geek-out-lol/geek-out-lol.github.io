@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GeekOut LoL ― 試合データの個人研究サイト</title>
 <style>
-  :root { --ink:#111; --sub:#6b6b6b; --rule:#111; --hair:#d9d9d4; }
   * { box-sizing:border-box; }
   body { background:#e6ddde; color:var(--ink); margin:0; font-size:15.5px; line-height:1.75;
          font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; }
@@ -52,10 +51,9 @@
 
 
   /* album grid */
-  .grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:26px; }
-  .tile { display:block; text-decoration:none; aspect-ratio:4/3.4; padding:22px 24px; position:relative;
-          transition:transform .15s ease; }
-  .tile:hover { transform:translateY(-3px); }
+  .tile{
+          position:relative
+}
   .tile .t-meta { font-size:11px; letter-spacing:.2em; text-transform:uppercase; opacity:.85; margin:0; }
   .tile h3 { font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif JP",Georgia,serif;
              font-size:27px; line-height:1.45; font-weight:600; margin:14px 0 0; }
@@ -67,13 +65,11 @@
   .t-orange { background:#e07b24; color:#fff; }
   .t-green  { background:#0b7a4b; color:#fff; }
   .t-paper  { background:#f3ead8; color:#3a2f14; }
-  .tile.wide { grid-column:1 / -1; aspect-ratio:auto; min-height:150px; }
 
   /* photo-frame tiles */
-  .grid { gap:26px; }
-  .tile { background:#fff; padding:8px; border:1px solid #e3e3dc;
-          box-shadow:0 2px 10px rgba(0,0,0,.08); aspect-ratio:auto; }
-  .tile:hover { transform:translateY(-3px) rotate(-.3deg); }
+  .tile{
+          aspect-ratio:auto
+}
   .cover { position:relative; aspect-ratio:3/2; padding:20px 22px; }
   .cover .t-meta { font-size:11px; letter-spacing:.2em; text-transform:uppercase; opacity:.85; margin:0; }
   .cover h3 { font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif JP",Georgia,serif;
@@ -83,7 +79,7 @@
   .t-paper .t-foot { border-top-color:rgba(0,0,0,.25); }
   .tile.wide .cover { aspect-ratio:auto; min-height:140px; }
   @media (max-width:640px) { .cover { aspect-ratio:auto; min-height:160px; } }
-  @media (max-width:640px) { .grid { grid-template-columns:1fr; } .tile { aspect-ratio:auto; min-height:170px; } }
+  @media (max-width:640px) { .tile { aspect-ratio:auto; min-height:170px; } }
   @media (max-width:640px) {
     header.mast h1 { font-size:52px; }
     .entry h3 { font-size:24px; }
@@ -102,7 +98,7 @@
   .cap h3 { position:static;  font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif JP",Georgia,serif;
             font-size:25px; line-height:1.55; font-weight:600; margin:8px 0 0; color:#111; }
   .cap .t-foot { position:static;  font-size:13.5px; line-height:1.65; color:#555; border-top:1px solid #e7e7e0; padding-top:11px; margin:14px 0 2px; }
-  .tile.wide { grid-column:1 / -1; }
+  .tile.wide{aspect-ratio:auto;min-height:150px;grid-column:1 / -1}
   @media (max-width:640px) { .grid { grid-template-columns:1fr; } }
   table { border-collapse:collapse; width:100%; font-size:13.5px; margin:10px 0 4px; }
   th, td { border:1px solid var(--hair); padding:7px 8px; text-align:right; }
@@ -119,8 +115,19 @@
 
 <style>
   /* === visual pass: OTP-style components (mirrors server-trends.html) === */
-  :root { --card:#ffffff; --line:#e4e7ec; --faint:#8a94a3; --him:#2f6fd0; --ccol:#8a4fa8;
-          --radius:14px; --shadow:0 1px 2px rgba(16,24,40,.05),0 10px 28px rgba(16,24,40,.06); }
+  :root{
+          --ink:#111;
+          --sub:#6b6b6b;
+          --rule:#111;
+          --hair:#d9d9d4;
+          --card:#ffffff;
+          --line:#e4e7ec;
+          --faint:#8a94a3;
+          --him:#2f6fd0;
+          --ccol:#8a4fa8;
+          --radius:14px;
+          --shadow:0 1px 2px rgba(16,24,40,.05),0 10px 28px rgba(16,24,40,.06)
+}
 
   /* brand chrome (unstyled in the inherited shell) */
   .brand { padding:26px 0 0; }
@@ -193,10 +200,8 @@
   .card td:first-child, .card th:first-child { text-align:left; font-weight:700; }
 
   /* key-conclusion callouts (the article's .src reading notes) — OTP mini-ins panel styling */
-  .card p.src.callout { background:#f4f6fa; border:1px solid var(--line); border-radius:10px;
-    padding:13px 16px 11px; margin:16px 0 8px; font-size:13.5px; color:#333; line-height:1.75; }
 .card{border-left:5px solid var(--him)}
-.card p.src.callout{border-left:5px solid var(--him);box-shadow:var(--shadow)}
+.card p.src.callout{background:#f4f6fa;border:1px solid var(--line);border-radius:10px;padding:13px 16px 11px;margin:16px 0 8px;font-size:13.5px;color:#333;line-height:1.75;border-left:5px solid var(--him);box-shadow:var(--shadow)}
   .card figure.graph { margin:22px 0 10px; }
   .card figure.graph>img { width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:10px; }
   figure.graph figcaption.src { font-size:13.5px; color:#555; margin-top:8px; line-height:1.7; }
