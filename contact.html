@@ -37,6 +37,7 @@
   footer a:hover { text-decoration:underline; }
   footer p { margin:4px 0; font-size:13px; color:var(--sub); }
   .back { margin-top:28px; font-size:14px; }
+  iframe.gform { max-width:100%; background:#fff; }
 </style>
 </head>
 <body>
@@ -48,26 +49,8 @@
 <h1 class="page serif">お問い合わせ</h1>
 <p class="lede">記事やデータの誤りのご指摘、掲載・権利に関するご連絡、その他お気づきの点をお送りください。返信が必要な場合は、返信用メールアドレスをご記入ください。</p>
 <div class="card">
-<form action="https://formsubmit.co/7g0g0g@gmail.com" method="POST">
-    <input type="hidden" name="_subject" value="【GeekOut LoL】お問い合わせ">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_next" value="https://geek-out-lol.github.io/thanks.html">
-    <label>お名前（ハンドルネーム可）<span class="opt">任意</span></label>
-    <input type="text" name="name">
-    <label>返信用メールアドレス<span class="opt">任意</span></label>
-    <input type="email" name="email">
-    <label>お問い合わせの種類<span class="req">必須</span></label>
-    <select name="type" required>
-      <option value="記事・データの誤りの指摘">記事・データの誤りの指摘</option>
-      <option value="データ・分析について">データ・分析について</option>
-      <option value="掲載・権利について">掲載・権利について</option>
-      <option value="その他">その他</option>
-    </select>
-    <label>本文<span class="req">必須</span></label>
-    <textarea name="message" required></textarea>
-    <button type="submit">送信する</button>
-  </form>
-<p class="note">送信内容は運営者のメールアドレスに転送されます。いただいた個人情報は返信以外の目的には使いません。</p>
+<iframe class="gform" src="https://docs.google.com/forms/d/e/1FAIpQLSez5SG-7aVqaCJXjrSoq7UF-xy3c_ZoBmgp7WLn58GMTARgwQ/viewform?embedded=true" width="640" height="1021" frameborder="0" marginheight="0" marginwidth="0">読み込んでいます…</iframe>
+<p class="note">送信内容は運営者に届きます。お名前・返信用メールアドレスは任意です（空欄のまま匿名で送信できます）。いただいた個人情報は返信以外の目的には使いません。</p>
 </div>
 <p class="back"><a href="index.html">← トップへ戻る</a></p>
 <footer>
