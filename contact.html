@@ -37,7 +37,6 @@
   footer a:hover { text-decoration:underline; }
   footer p { margin:4px 0; font-size:13px; color:var(--sub); }
   .back { margin-top:28px; font-size:14px; }
-  iframe.gform { max-width:100%; background:#fff; }
 </style>
 </head>
 <body>
@@ -49,7 +48,25 @@
 <h1 class="page serif">お問い合わせ</h1>
 <p class="lede">記事やデータの誤りのご指摘、掲載・権利に関するご連絡、その他お気づきの点をお送りください。返信が必要な場合は、返信用メールアドレスをご記入ください。</p>
 <div class="card">
-<iframe class="gform" src="https://docs.google.com/forms/d/e/1FAIpQLSez5SG-7aVqaCJXjrSoq7UF-xy3c_ZoBmgp7WLn58GMTARgwQ/viewform?embedded=true" width="640" height="1021" frameborder="0" marginheight="0" marginwidth="0">読み込んでいます…</iframe>
+<script>var submitted = false;</script>
+<iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" onload="if(submitted){window.location='https://geek-out-lol.github.io/thanks.html';}"></iframe>
+<form action="https://docs.google.com/forms/d/e/1FAIpQLSez5SG-7aVqaCJXjrSoq7UF-xy3c_ZoBmgp7WLn58GMTARgwQ/formResponse" method="post" target="hidden_iframe" onsubmit="submitted=true;">
+  <label for="f-name">お名前（ハンドルネーム可）<span class="opt">任意</span></label>
+  <input type="text" id="f-name" name="entry.1672616124">
+  <label for="f-email">返信用メールアドレス<span class="opt">任意</span></label>
+  <input type="email" id="f-email" name="entry.1195539577">
+  <label for="f-type">お問い合わせの種類<span class="req">必須</span></label>
+  <select id="f-type" name="entry.768062440" required>
+    <option value="" selected disabled>選択してください</option>
+    <option value="記事・データの誤りの指摘">記事・データの誤りの指摘</option>
+    <option value="データ・分析について">データ・分析について</option>
+    <option value="掲載・権利について">掲載・権利について</option>
+    <option value="その他">その他</option>
+  </select>
+  <label for="f-body">本文<span class="req">必須</span></label>
+  <textarea id="f-body" name="entry.1864746131" required></textarea>
+  <button type="submit">送信する</button>
+</form>
 <p class="note">送信内容は運営者に届きます。お名前・返信用メールアドレスは任意です（空欄のまま匿名で送信できます）。いただいた個人情報は返信以外の目的には使いません。</p>
 </div>
 <p class="back"><a href="index.html">← トップへ戻る</a></p>
